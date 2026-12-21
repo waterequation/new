@@ -13,118 +13,119 @@
  "home": {
   "sections": [
    {
-    "key": "trust",
-    "on": true
+    "on": true,
+    "key": "trust"
    },
    {
-    "key": "popular",
-    "on": true
+    "on": true,
+    "key": "popular"
    },
    {
-    "key": "by-category",
-    "on": true
+    "on": true,
+    "key": "by-category"
    },
    {
-    "key": "by-job",
-    "on": true
+    "on": true,
+    "key": "by-job"
    },
    {
-    "key": "deals",
-    "on": true
+    "on": true,
+    "key": "deals"
    },
    {
-    "key": "categories",
-    "on": true
+    "on": true,
+    "key": "categories"
    },
    {
-    "key": "services",
-    "on": true
+    "on": true,
+    "key": "services"
    },
    {
-    "key": "help",
-    "on": true
+    "on": true,
+    "key": "help"
    },
    {
-    "key": "brands",
-    "on": true
+    "on": true,
+    "key": "brands"
    },
    {
-    "key": "guides",
-    "on": true
+    "on": true,
+    "key": "guides"
    }
   ],
   "slides": [
    {
     "slug": "empower-7-5kw-10hp-borehole-pump",
-    "title": [
-     "Empower Borehole",
-     "Pump 7.5kW 10HP"
-    ],
-    "photo": 1,
-    "focus": "30% 12%",
     "facts": [
      "7.5kW (10HP) motor class",
      "Three-phase, 380 to 415V",
      "For farm storage and irrigation"
+    ],
+    "focus": "30% 12%",
+    "photo": 1,
+    "title": [
+     "Empower Borehole",
+     "Pump 7.5kW 10HP"
     ]
    },
    {
     "slug": "jinko-solar-555w-solar-panel",
-    "title": [
-     "Jinko Tiger Neo",
-     "555W Solar Panel"
-    ],
-    "photo": 1,
-    "focus": "50% 78%",
     "facts": [
      "N-type monocrystalline cells",
      "About 21.48% efficiency",
      "30-year power warranty"
+    ],
+    "focus": "50% 78%",
+    "photo": 1,
+    "title": [
+     "Jinko Tiger Neo",
+     "555W Solar Panel"
     ]
    },
    {
     "slug": "seven-ss-solar-water-heater",
-    "title": [
-     "Seven SS Solar",
-     "Water Heater"
-    ],
-    "photo": 0,
-    "focus": "64% 50%",
     "facts": [
      "150L, 200L and 300L options",
      "Gravity-feed or pressurised",
      "For homes and guesthouses"
+    ],
+    "focus": "64% 50%",
+    "photo": 0,
+    "title": [
+     "Seven SS Solar",
+     "Water Heater"
     ]
    },
    {
     "slug": "ja-solar-600w-bifacial-solar-panel",
-    "title": [
-     "JA Solar 600W",
-     "Bifacial Panel"
-    ],
-    "photo": 1,
-    "focus": "60% 22%",
     "facts": [
      "600W rated output",
      "Bifacial TOPCon cells",
      "For rooftops, farms and pumping"
+    ],
+    "focus": "60% 22%",
+    "photo": 1,
+    "title": [
+     "JA Solar 600W",
+     "Bifacial Panel"
     ]
    },
    {
     "slug": "varuna-v4-submersible-pump",
-    "title": [
-     "Varuna Borehole",
-     "& Farm Pumps"
-    ],
-    "photo": 0,
-    "focus": "50% 10%",
     "facts": [
      "Submersible and borehole models",
      "For homes, farms and industry",
      "Sized to your borehole"
+    ],
+    "focus": "50% 10%",
+    "photo": 0,
+    "title": [
+     "Varuna Borehole",
+     "& Farm Pumps"
     ]
    }
   ]
  },
+ "overlap_ok": [],
  "redirects": []
 }
