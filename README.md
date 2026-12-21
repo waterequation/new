@@ -28,6 +28,7 @@ Keep the WordPress site and its hosting until traffic has settled on the new one
 | --- | --- |
 | Price, stock, product text | `products` table in Supabase, then redeploy |
 | Articles and service pages | `data/content.json` |
+| Home banner products, photos and facts | `lib/hero.ts` |
 | Categories, brands, topics | `lib/taxonomy.ts` |
 | Redirects | `data/redirects.json`, then `npm run redirects` |
 | Menus, cart, search behaviour | `public/site.js` |
