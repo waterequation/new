@@ -1,6 +1,6 @@
 // Local preview of out/: `npm run build && npm start`. Pictures load as originals, because conversion to WebP happens on Vercel.
 import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import path from 'node:path';
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.png': 'image/png', '.woff2': 'font/woff2' };
 const root = path.resolve('out'), port = process.env.PORT ?? 3000;
 createServer(async (q, r) => {
   const u = new URL(q.url, 'http://x');

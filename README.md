@@ -39,3 +39,20 @@ A product's category comes from its name (`typeFor` in `lib/taxonomy.ts`), so it
 Images stay in Supabase in their original format. Every image on a page is converted to WebP, resized and cached by Vercel (`/_vercel/image`). Social preview images keep their original format, because some apps do not accept WebP.
 
 See `docs/seo.md` for the topical map, internal links and redirects.
+
+## Staff dashboard and customer accounts
+
+- `/admin/` is the staff dashboard and `/account/` is the customer area. Both are static pages that talk to Supabase. Source: `panel/`.
+- Edits are saved in Supabase at once. The public pages are ready-built HTML, so they change when the site is rebuilt: press **Publish** in the dashboard.
+- Orders, enquiries and checkout upsells are live at once and need no publish.
+- Access is enforced in the database (`supabase/migrations/`), not in the page. Customers can only read their own orders, enquiries and profile. Prices are always taken from the database.
+
+First set-up:
+
+1. Supabase, SQL editor: `insert into public.staff_invites values ('you@example.com', 'owner');` using a lowercase email you control.
+2. Supabase, Authentication, URL Configuration: set the Site URL to the live address and add `https://<live address>/account/` to the redirect list. Keep "Confirm email" switched on, because staff access depends on it.
+3. Supabase, Authentication, SMTP: add an email sender. The built-in one only sends a few test emails.
+4. Register at `/account/` with the email from step 1, confirm it, then open `/admin/`.
+5. Vercel, project settings, Git, Deploy Hooks: create one for `main` and paste it in the dashboard under Settings, Publishing & integrations.
+
+Redirects added in the dashboard work as instant redirect pages. Run `npm run sync && npm run redirects` and commit `vercel.json` to turn them into 301s.
