@@ -26,6 +26,6 @@ for (const f of files.filter((x) => x.endsWith('.html'))) {
 }
 await mkdir(path.join(OUT, 'assets'), { recursive: true }); await writeFile(path.join(OUT, jsPath), js);
 await rm(path.join(OUT, '_next'), { recursive: true, force: true }); await rm(path.join(OUT, 'site.js'), { force: true });
-for (const f of files.filter((x) => x.endsWith('.txt') && !/^out\/(robots|llms)\.txt$/.test(x))) await rm(f, { force: true });
+for (const f of files.filter((x) => x.endsWith('.txt') && !/^out\/(robots|llms|llms-full)\.txt$/.test(x))) await rm(f, { force: true });
 for (const d of ['404', '_not-found']) await rm(path.join(OUT, d), { recursive: true, force: true });
 console.log(`${n} pages, average HTML ${(before / n / 1024).toFixed(0)} KB -> ${(after / n / 1024).toFixed(0)} KB, script ${(js.length / 1024).toFixed(1)} KB`);

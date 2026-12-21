@@ -26,6 +26,6 @@ const config = {
   // Named builder on purpose: with auto-detection Vercel expects a running Next.js app and the deployment fails.
   builds: [{ src: 'package.json', use: '@vercel/static-build', config: { distDir: 'out' } }],
   redirects: all.filter((x) => !seen.has(x.source) && seen.add(x.source)),
-  headers: [h('/(.*)', { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' }), h('/assets/(.*)', year), h('/fonts/(.*)', year), h('/i/(.*)', year), h('/admin/(.*)', PRIVATE), h('/account/(.*)', { 'X-Robots-Tag': 'noindex' }), h('/llms.txt', { 'Content-Type': 'text/plain; charset=utf-8' })],
+  headers: [h('/(.*)', { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' }), h('/assets/(.*)', year), h('/fonts/(.*)', year), h('/i/(.*)', year), h('/admin/(.*)', PRIVATE), h('/account/(.*)', { 'X-Robots-Tag': 'noindex' }), h('/llms-full.txt', { 'Content-Type': 'text/plain; charset=utf-8' }), h('/llms.txt', { 'Content-Type': 'text/plain; charset=utf-8' })],
 };
 await writeFile(new URL('../vercel.json', import.meta.url), JSON.stringify(config, null, 2) + '\n'); console.log(config.redirects.length + ' redirects written');

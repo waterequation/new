@@ -58,6 +58,14 @@ First set-up:
 
 Redirects added in the dashboard become 301s at the next build.
 
+## Duplicate and competing content
+
+- `panel/overlap.js` compares titles, sizes, brands, model numbers, places and text. The dashboard uses it in SEO, Duplicate checker, and in the product, post and page editors, which warn while you type and ask before a clash is published.
+- **Merge** unpublishes the weaker page and redirects its address. **Not a problem** is remembered in `settings`, key `overlap_ok`.
+- `npm run overlap` prints the same list from the last sync. Add `--all` for every pair, or `--strict` to fail when there is an exact duplicate.
+- Main category pages show a price range for each type and sub-categories show every product with its price (`PriceList` in `components/CategoryView.tsx`).
+- `robots.txt` names the AI crawlers and allows them. `/llms.txt` is a summary of the shop and `/llms-full.txt` lists every product with price, stock and specifications.
+
 ## Product pages, pictures and merged addresses
 
 - Each product follows one order: opening, 3 to 5 benefits, specifications, "is it right for you", delivery and returns. The first rewrite is kept in `scripts/copy/`. After that, edit products in the dashboard.
