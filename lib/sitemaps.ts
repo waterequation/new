@@ -1,13 +1,13 @@
 import { brands, docs, inCat, posts, products } from './catalog';
 import { ALL_CATS, TOPICS } from './taxonomy';
-import { abs, img } from './site';
+import { abs, ownPic } from './site';
 type Entry = { path: string; mod?: string; images?: string[] };
-const doc = (d: (typeof docs)[number]): Entry => ({ path: `/${d.slug}/`, mod: d.modified.slice(0, 10), images: d.image ? [img(d.image)] : [] });
+const doc = (d: (typeof docs)[number]): Entry => ({ path: `/${d.slug}/`, mod: d.modified.slice(0, 10), images: d.image ? [ownPic(d.image, false)] : [] });
 const open = docs.filter((d) => !d.noindex);
 const INFO = ['about', 'privacy-policy', 'refund_returns'];
 /** One group per page type, so Search Console shows indexing for each on its own. Canonical, indexable pages only. */
 export const GROUPS: Record<string, Entry[]> = {
-  products: products.filter((p) => !p.noindex).map((p) => ({ path: p.href, images: p.images.filter((i) => !i.src.startsWith('/')).map((i) => img(i.src)) })),
+  products: products.filter((p) => !p.noindex).map((p) => ({ path: p.href, images: p.images.filter((i) => !i.src.startsWith('/')).map((i) => ownPic(i.src)) })),
   categories: [{ path: '/shop/' }, { path: '/product-category/' }, ...ALL_CATS.filter((c) => inCat(c.slug).length).map((c) => ({ path: `/product-category/${c.slug}/` }))],
   brands: [{ path: '/brand/' }, ...brands.filter((b) => b.count > 1).map((b) => ({ path: `/brand/${b.slug}/` }))],
   services: [{ path: '/services/' }, ...open.filter((d) => d.type === 'page' && !INFO.includes(d.slug)).map(doc)],
