@@ -8,6 +8,7 @@ import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url), title: { default: 'Water Pumps, Solar Panels & Installation in Kenya | Water Equation Solar', template: '%s | Water Equation Solar' },
+  verification: { google: '_cut76svPcLWbMLy1XJyytCFbpK1RY5BbpoNyNpnfiI' },
   openGraph: { siteName: SITE.name, locale: 'en_KE', type: 'website', images: ['/og.jpg'] }, twitter: { card: 'summary_large_image' }, robots: { index: true, follow: true, 'max-image-preview': 'large' },
 };
 export const viewport: Viewport = { themeColor: '#12146b' };
