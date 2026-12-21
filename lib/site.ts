@@ -48,4 +48,6 @@ export function autoAlt(title: string, written = '', detail = ''): string {
 export type W = 96 | 160 | 320 | 480 | 640 | 828 | 1200;
 /** Marks a picture for scripts/images.mjs, which swaps the mark for a ready-made WebP file, or for the original if that cannot be made. `card` trims blank margins so the product fills a square card. */
 export const webp = (src: string, w: W, card = false) => (/\.svg$/i.test(src) || process.env.NODE_ENV === 'development' ? src : `/_pic?url=${encodeURIComponent(src)}&w=${w}${card ? '&c=1' : ''}`);
+/** Full address of our own copy of a picture, for Google. Supabase tells search engines not to index the copies on its address. The build swaps this for the finished file. */
+export const ownPic = (src: string, card = true) => { const u = webp(img(src), 828, card); return u.startsWith('/') ? abs(u) : u; };
 export const srcset = (src: string, widths: W[], card = false) => (/\.svg$/i.test(src) ? undefined : widths.map((w) => `${webp(src, w, card)} ${w}w`).join(', '));
