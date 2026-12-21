@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import missing from '@/data/missing-images.json';
 import redirects from '@/data/redirects.json';
-import { ALL_CATS, BRANDS, CATEGORIES, catBySlug, typeFor, type Cat } from './taxonomy';
+import { ALL_CATS, BRANDS, CATEGORIES as MAIN_CATS, catBySlug, typeFor, type Cat } from './taxonomy';
 import { cut, decode, img, plain } from './site';
 
 const read = <T,>(f: string): T => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', f), 'utf8'));
@@ -60,9 +60,11 @@ export const topBrands = (cat: string) => {
 };
 /** Mega menu pick: best discount with a price, else the newest priced product. */
 export const topPick = (cat: string) => { const l = inCat(cat).filter((p) => p.price && p.photo); return [...l].sort((a, b) => b.off - a.off || b.id - a.id)[0]; };
+/** A category appears by itself once it has a published product, or when it is quote only. */
+export const CATEGORIES = MAIN_CATS.filter((c) => c.quoteOnly || inCat(c.slug).length);
 export const stocked = CATEGORIES.filter((c) => inCat(c.slug).length);
 export const stockedKids = (c: Cat) => (c.children ?? []).filter((k) => inCat(k.slug).length);
-export { ALL_CATS, CATEGORIES, catBySlug };
+export { ALL_CATS, catBySlug };
 
 export type Doc = { type: 'post' | 'page'; id: number; slug: string; title: string; html: string; faqs: [string, string][]; description: string; image: string; imageAlt: string; date: string; modified: string; author: string; cluster: string; service: [string, string] | null; words: number; seoTitle?: string; noindex?: boolean };
 export const docs: Doc[] = read<Doc[]>('content.json').filter((d) => !gone.has('/' + d.slug)).map((d) => (d.image && lost(d.image) ? { ...d, image: '' } : d));
