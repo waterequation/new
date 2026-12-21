@@ -1,0 +1,11 @@
+-- Tables the site reads. Public can read, only the service role can write.
+create table if not exists public.categories (id bigint primary key, slug text not null unique, name text not null, parent_id bigint not null default 0, count int not null default 0, description text not null default '', image text);
+create table if not exists public.products (id bigint primary key, slug text not null unique, name text not null, sku text not null default '', price numeric, regular_price numeric, on_sale boolean not null default false, in_stock boolean not null default true, short_description text not null default '', description text not null default '', categories jsonb not null default '[]', brands jsonb not null default '[]', tags jsonb not null default '[]', attributes jsonb not null default '[]', images jsonb not null default '[]', permalink text not null, imported_at timestamptz not null default now());
+create table if not exists public.content (id bigint primary key, type text not null check (type in ('post','page')), slug text not null, title text not null, content text not null default '', excerpt text not null default '', featured_image text, url text not null, published_at timestamptz, modified_at timestamptz);
+create table if not exists public.media (src text primary key, path text not null, content_type text, bytes bigint, status text not null default 'pending' check (status in ('pending','done','failed')), error text, updated_at timestamptz not null default now());
+alter table public.categories enable row level security; alter table public.products enable row level security; alter table public.content enable row level security; alter table public.media enable row level security;
+create policy "public read" on public.categories for select to anon, authenticated using (true);
+create policy "public read" on public.products for select to anon, authenticated using (true);
+create policy "public read" on public.content for select to anon, authenticated using (true);
+create policy "public read" on public.media for select to anon, authenticated using (true);
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values ('site-images','site-images',true,20971520,array['image/webp','image/jpeg','image/png','image/gif','image/svg+xml','image/avif']) on conflict do nothing;

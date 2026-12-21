@@ -1,0 +1,50 @@
+{
+  "_note": "Old path (no trailing slash) -> new path. Grouped by the reason it is here.",
+  "duplicates": {
+    "/water-pumps-in-kenya-2": "/water-pumps-in-kenya/",
+    "/price-solar-panel-in-kenya": "/price-of-solar-panel-in-kenya/",
+    "/water-treatment-installation-kenya": "/solar-panels-installation-in-kenya/",
+    "/product/550w-solar-panels-monocrystalline-in-kenya": "/product/550w-monocrystalline-solar-panel/",
+    "/product/500w-solar-panels-monocrystalline-in-kenya": "/product/500w-solar-panel-monocrystalline/",
+    "/product/water-pumps-grundfos-in-tanzania": "/product/grundfos-water-pumps-in-tanzania/",
+    "/product/submersible-pumps-grundfos-in-kenya": "/product/grundfos-submersible-pumps-in-kenya/",
+    "/product/submersible-grundfos-pumps-in-kenya": "/product/grundfos-submersible-pumps-in-kenya/",
+    "/product/5-5kw-grundfos-motor-in-kenya": "/product/grundfos-5-5kw-motor-in-kenya/",
+    "/product/5-5kw-motor-grundfos-in-kenya": "/product/grundfos-5-5kw-motor-in-kenya/"
+  },
+  "notFound": {
+    "/borehole-drilling-in-kenya": "/news/topic/boreholes/",
+    "/borehole-drilling-in-nairobi": "/borehole-pumps-installation-in-nairobi/",
+    "/borehole-drilling-in-kiambu": "/borehole-pumps-installation-in-kiambu/",
+    "/borehole-drilling-in-narok": "/borehole-pumps-installation-in-narok/",
+    "/borehole-drilling-in-laikipia": "/borehole-pumps-installation-in-laikipia/",
+    "/borehole-drilling-in-kirinyaga": "/borehole-pump-installation-in-kirinyaga/",
+    "/borehole-drilling-in-meru": "/borehole-pumps-installation-in-meru/",
+    "/borehole-drilling-in-machakos": "/borehole-pumps-installation-in-machakos/",
+    "/borehole-drilling-in-kajiado": "/borehole-pumps-installation-in-kajiado/",
+    "/borehole-drilling-in-embu": "/borehole-pumps-installation-in-embu/",
+    "/fabricated-steel-water-tank-installation-in-nairobi": "/fabricated-steel-water-tank-installation-in-kenya/",
+    "/steel-tank-installation-fabrication": "/fabricated-steel-water-tank-installation-in-kenya/",
+    "/what-is-the-best-solar-powered-water-pump-in-kenya-and-prices": "/what-is-the-best-solar-powered-water-pump-in-kenya/",
+    "/solar-panels-kenya": "/solar-panels-in-kenya/",
+    "/solar-water-heating-systems": "/product-category/solar-water-heater/"
+  },
+  "wordpress": {
+    "/checkout": "/cart/", "/my-account": "/contact/", "/payment": "/contact/", "/orders-tracking": "/contact/",
+    "/sitemap_index.xml": "/sitemap.xml", "/home": "/", "/home-2": "/", "/blog": "/news/", "/feed": "/news/", "/comments/feed": "/news/", "/wp-login.php": "/", "/wp-admin": "/",
+    "/category/solar": "/news/topic/solar-power/", "/category/solar-panels": "/news/topic/solar-power/",
+    "/category/solar-pumps": "/news/topic/solar-pumps/", "/category/borehole-pumps": "/news/topic/water-pumps/",
+    "/category/empower-pumps": "/news/topic/water-pumps/", "/category/pumps": "/news/topic/water-pumps/",
+    "/category/borehole": "/news/topic/boreholes/", "/category/borehole-drilling-in-kenya": "/news/topic/boreholes/",
+    "/category/fabricated-steel-water-tank": "/news/topic/tanks/", "/category/mesh-tanks": "/news/topic/tanks/", "/category/steel-tank": "/news/topic/tanks/",
+    "/category/water-pans": "/news/topic/irrigation/", "/category/irrigation-equipment": "/news/topic/irrigation/", "/category/irrigation-equipment-installation": "/news/topic/irrigation/",
+    "/product-category/pump": "/product-category/water-pumps/", "/product-category/water-pump": "/product-category/water-pumps/",
+    "/product-category/uncategorized": "/shop/", "/product-category/water-equation": "/shop/",
+    "/product-category/cables": "/product-category/cable-management/", "/product-category/cable-trays": "/product-category/cable-management/",
+    "/product-category/srne-lithium-battery": "/product-category/lithium-batteries/", "/product-category/srne-battery": "/product-category/lithium-batteries/",
+    "/product-tag/borehole-pumps": "/product-category/submersible-borehole-pumps/",
+    "/product-tag/borehole-pipes": "/product-category/borehole-pipes/", "/product-tag/pvc-borehole-pipes": "/product-category/borehole-pipes/",
+    "/brand/solar-panel": "/product-category/solar-panels/", "/brand/dc-pumps": "/product-category/solar-water-pump/", "/brand/trunsan-pump": "/product-category/solar-water-pump/",
+    "/brand/submersible-cable": "/product-category/submersible-cable/", "/brand/xbat": "/product-category/lithium-batteries/", "/brand/water-equation": "/shop/"
+  }
+}
