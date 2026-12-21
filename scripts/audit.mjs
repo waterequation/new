@@ -3,7 +3,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
 const ROOT = 'out'; const files = [];
-const walk = async (d) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walk(p); else if (e.name.endsWith('.html') && !e.name.startsWith('_') && !p.includes('404') && !p.startsWith(path.join(ROOT, 'admin'))) files.push(p); } };
+const walk = async (d) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walk(p); else if (e.name.endsWith('.html') && !/^google/.test(e.name) && !e.name.startsWith('_') && !p.includes('404') && !p.startsWith(path.join(ROOT, 'admin'))) files.push(p); } };
 await walk(ROOT);
 const pages = new Map();
 for (const f of files) {
