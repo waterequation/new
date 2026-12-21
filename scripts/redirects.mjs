@@ -12,7 +12,7 @@ const all = [
   ...BRANDS.flatMap((b) => [...[b.slug, ...b.aliases].map((s) => r(`/product-category/${s}`, `/brand/${b.slug}/`)), ...b.aliases.map((s) => r(`/brand/${s}`, `/brand/${b.slug}/`))]),
   // WordPress patterns
   r('/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug', '/:slug/'), r('/:y(\\d{4})/:m(\\d{2})/(.*)', '/news/'), r('/:y(\\d{4})/:m(\\d{2})', '/news/'),
-  r('/author/(.*)', '/about/'), r('/category/(.*)', '/news/'), r('/tag/(.*)', '/news/'), r('/product-tag/(.*)', '/shop/'), r('/news/page/(.*)', '/news/'), r('/:slug/feed', '/:slug/'),
+  r('/author/(.*)', '/about/'), r('/category/(.*)', '/news/'), r('/tag/(.*)', '/news/'), r('/product-tag/(.*)', '/shop/'), r('/:slug/feed', '/:slug/'),
   r('/wp-content/uploads/(.*)', `${IMAGES}/$1`),
 ];
 const seen = new Set(); const h = (source, headers) => ({ source, headers: Object.entries(headers).map(([key, value]) => ({ key, value })) });

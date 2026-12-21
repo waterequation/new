@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { badge, type Doc, type Product } from '@/lib/catalog';
 import { SITE, abs, img, ksh, wa, webp } from '@/lib/site';
 import { AddButton, BuyNow } from './Cart';
@@ -25,9 +26,14 @@ export function Crumbs({ items }: { items: Crumb[] }) {
     <Ld data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [['Home', '/'], ...items].map(([name, h], i) => ({ '@type': 'ListItem', position: i + 1, name, item: abs(h) })) }} /></>;
 }
 export function Sec({ title, more, children }: { title: string; more?: [string, string]; children: ReactNode }) { return <section className="sec"><div className="sec-h"><h2>{title}</h2>{more && <a className="more" href={more[1]}>{more[0]} →</a>}</div>{children}</section>; }
-export function Pager({ base, page, pages }: { base: string; page: number; pages: number }) {
-  if (pages < 2) return null; const u = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
-  return <nav className="pager" aria-label="Pages">{page > 1 && <a href={u(page - 1)}>‹ Previous</a>}{Array.from({ length: pages }, (_, i) => i + 1).map((n) => <a key={n} href={u(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined}>{n}</a>)}{page < pages && <a href={u(page + 1)}>Next ›</a>}</nav>;
+/** First, last and the pages around this one. null is a gap. */
+const around = (page: number, pages: number) => { const s = [...new Set([1, page - 1, page, page + 1, pages, ...(page <= 3 ? [2, 3, 4] : []), ...(page >= pages - 2 ? [pages - 1, pages - 2, pages - 3] : [])])].filter((x) => x >= 1 && x <= pages).sort((a, b) => a - b); return s.flatMap((x, i) => (i && x - s[i - 1] === 2 ? [x - 1, x] : i && x - s[i - 1] > 2 ? [null, x] : [x])); };
+export function Pager({ base, page, total, size, word = 'products' }: { base: string; page: number; total: number; size: number; word?: string }) {
+  const pages = Math.ceil(total / size); if (pages < 2) return null; const u = (n: number) => (n === 1 ? base : `${base}page/${n}/`), from = (page - 1) * size + 1;
+  const prev = <><ChevronLeft size={18} strokeWidth={2.4} aria-hidden /><span>Previous</span></>, next = <><span>Next</span><ChevronRight size={18} strokeWidth={2.4} aria-hidden /></>;
+  return <div className="pgr big" style={{ '--at': `${Math.round((page / pages) * 100)}%` } as CSSProperties}><p>Showing <b>{from}–{Math.min(from + size - 1, total)}</b> of <b>{total}</b> {word}</p>
+    <nav aria-label="Pages">{page > 1 ? <a className="pgr-a" rel="prev" href={u(page - 1)}>{prev}</a> : <span className="pgr-a" aria-disabled="true">{prev}</span>}<span className="pgr-m">Page {page} of {pages}</span>
+      <ul>{around(page, pages).map((n, i) => <li key={i}>{n ? <a href={u(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined}>{n}</a> : <span aria-hidden>…</span>}</li>)}</ul>{page < pages ? <a className="pgr-a" rel="next" href={u(page + 1)}>{next}</a> : <span className="pgr-a" aria-disabled="true">{next}</span>}</nav></div>;
 }
 export function HelpBand({ title = 'Not sure what your site needs?', text = 'Tell us your borehole depth, daily water use or monthly power bill, and we will recommend a system and send a price.' }: { title?: string; text?: string }) {
   return <section className="help"><div><h2>{title}</h2><p>{text}</p></div><div><a className="btn white" href={`tel:${SITE.tel}`}>Call {SITE.phone}</a><a className="btn blue2" href={wa('Hello Water Equation Solar, I would like some advice.')} target="_blank" rel="noopener"><WhatsApp /> Chat on WhatsApp</a></div></section>;

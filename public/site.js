@@ -93,13 +93,17 @@
   /* search page */
   const sp = $('[data-search]');
   if (sp) {
-    const q = $('input', sp), c = $('select', sp), p = $('p', sp), ul = $('ul', sp), u = new URLSearchParams(location.search); let all;
+    const q = $('input', sp), c = $('select', sp), p = $('p', sp), ul = $('ul', sp), u = new URLSearchParams(location.search), pg = $('[data-pages]', sp), SIZE = 20; let all, page = 1, was = '';
     q.value = u.get('q') || ''; c.value = u.get('category') || '';
     const draw = () => {
       if (!all) return; const w = q.value.toLowerCase().split(/\s+/).filter(Boolean);
-      const hits = w.length || c.value ? all.filter((h) => (!c.value || h.c.split(' ').includes(c.value)) && w.every((x) => h.n.toLowerCase().includes(x.replace(/s$/, '')))).slice(0, 60) : [];
+      const hits = w.length || c.value ? all.filter((h) => (!c.value || h.c.split(' ').includes(c.value)) && w.every((x) => h.n.toLowerCase().includes(x.replace(/s$/, '')))) : [];
+      const key = q.value + c.value, pages = Math.ceil(hits.length / SIZE), from = (page = key === was ? Math.min(page, pages || 1) : 1, was = key, (page - 1) * SIZE);
       p.textContent = w.length || c.value ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'Type what you are looking for.';
-      ul.replaceChildren(...hits.map((h) => el('li', {}, el('a', { href: h.u }, el('span', {}, h.k), el('strong', {}, h.n), el('em', {}, h.p)))));
+      ul.replaceChildren(...hits.slice(from, from + SIZE).map((h) => el('li', {}, el('a', { href: h.u }, el('span', {}, h.k), el('strong', {}, h.n), el('em', {}, h.p)))));
+      const to = (n, t, x = {}) => { const b = el('button', { type: 'button', ...x }, t); b.onclick = () => { if (n === page) return; page = n; draw(); sp.scrollIntoView(); }; return b; };
+      const end = (n, t, off) => to(n, t, { class: 'pgr-a', ...(off && { disabled: '' }) }), near = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) < 2);
+      pg.replaceChildren(...(pages > 1 ? [el('div', { class: 'pgr big', style: `--at:${(page / pages) * 100}%` }, el('p', {}, `Showing ${from + 1}–${Math.min(from + SIZE, hits.length)} of ${hits.length} results`), el('nav', { 'aria-label': 'Pages' }, end(page - 1, '‹ Previous', page === 1), el('span', { class: 'pgr-m' }, `Page ${page} of ${pages}`), el('ul', {}, ...near.flatMap((n, i) => [...(i && n - near[i - 1] > 1 ? [el('li', {}, el('span', {}, '…'))] : []), el('li', {}, to(n, String(n), { 'aria-label': 'Page ' + n, ...(n === page && { 'aria-current': 'page' }) }))])), end(page + 1, 'Next ›', page === pages)))] : []));
     };
     fetch('/search-index.json').then((r) => (r.ok ? r.json() : Promise.reject())).then((j) => { all = j; draw(); }).catch(() => (p.textContent = 'Search could not load. Refresh the page to try again.'));
     q.oninput = c.onchange = draw; $('form', sp).onsubmit = (e) => { e.preventDefault(); history.replaceState(null, '', '/search/?q=' + encodeURIComponent(q.value) + (c.value ? '&category=' + c.value : '')); draw(); };
