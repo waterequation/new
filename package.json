@@ -11,6 +11,7 @@
     "build": "node scripts/sync.mjs --soft && next build && node scripts/optimize.mjs && node scripts/images.mjs && node scripts/panel.mjs && node scripts/host.mjs",
     "start": "serve out",
     "audit": "node scripts/audit.mjs",
+    "overlap": "node scripts/overlap.mjs",
     "redirects": "node scripts/vercel-config.mjs"
   },
   "dependencies": {

@@ -25,7 +25,7 @@ try {
   const docs = content.map((d) => ({ type: d.type, id: d.id, slug: d.slug, title: d.title, html: d.content, faqs: d.faqs ?? [], description: d.description, image: d.featured_image ?? '', imageAlt: d.image_alt, date: stamp(d.published_at), modified: stamp(d.modified_at ?? d.published_at), author: d.author, cluster: d.cluster, service: d.service, words: d.content.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, seoTitle: d.seo_title ?? '', noindex: d.noindex })).filter((d) => d.date <= stamp(Date.now()) && !TAKEN.includes(d.slug));
   await writeFile(file('products'), JSON.stringify(products)); await writeFile(file('content'), JSON.stringify(docs));
   await writeFile(file('taxonomy'), JSON.stringify({ categories, brands }, null, 1));
-  await writeFile(file('settings'), JSON.stringify({ contact: { ...base.contact, ...s.contact }, home: { ...base.home, ...s.home }, redirects: redirects.map((r) => [r.from_path, r.to_path]) }, null, 1));
+  await writeFile(file('settings'), JSON.stringify({ contact: { ...base.contact, ...s.contact }, home: { ...base.home, ...s.home }, overlap_ok: Array.isArray(s.overlap_ok) ? s.overlap_ok : [], redirects: redirects.map((r) => [r.from_path, r.to_path]) }, null, 1));
   console.log(`Synced ${products.length} products, ${docs.length} pages and posts, ${categories.length} categories, ${brands.length} brands`);
 } catch (e) {
   if (!process.argv.includes('--soft')) throw e;

@@ -15,6 +15,7 @@ export const GET = () => {
 - Hours: ${SITE.hours}
 - Map: ${SITE.map}
 - Prices are in Kenya shillings. Orders and quotes are confirmed by phone or WhatsApp.
+- Every product with price, stock and specifications: ${abs('/llms-full.txt')}
 
 ## Shop
 

@@ -5,6 +5,8 @@ import path from 'node:path';
 const v = JSON.parse(await readFile('vercel.json', 'utf8')), site = JSON.parse(await readFile('data/settings.json', 'utf8')).redirects;
 const list = v.redirects.filter((r) => r.statusCode === 301).map((r) => [r.source.replace(/(.)\/$/, '$1'), r.destination]);
 for (const [a, b] of site) if (!list.some(([s]) => s === a.replace(/(.)\/$/, '$1'))) list.unshift([a.replace(/(.)\/$/, '$1'), b]);
+// Straight to the final page, even when that page was merged later.
+const goes = new Map(list.map(([a, b]) => [a, b])); for (const r of list) for (let i = 0; i < 5; i++) { const n = goes.get(r[1].replace(/(.)\/$/, '$1')); if (!n || n === r[1]) break; r[1] = n; }
 const plain = (s) => !/[:(*]/.test(s);
 const redirects = list.map(([source, destination]) => source.startsWith('/wp-content/uploads/')
   ? { source: '/wp-content/uploads/:y/:m/:file', destination: destination.replace('$1', ':y/:m/:file'), type: 301 } : { source: source.replace('(.*)', '*'), destination, type: 301 });
