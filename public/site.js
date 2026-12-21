@@ -1,10 +1,21 @@
 // Everything interactive on the site. No framework.
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const WA = '254738344112', KEY = 'we-cart-v1';
+  const WA = document.documentElement.dataset.wa, KEY = 'we-cart-v1';
   const ksh = (n) => 'KSh ' + Math.round(n).toLocaleString('en-US');
   const wa = (t) => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t);
   const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const k in props) k in e ? (e[k] = props[k]) : e.setAttribute(k, props[k]); e.append(...kids.filter((x) => x != null)); return e; };
+
+  /* database: public key, every table is guarded by access rules */
+  const DB = 'https://filduybotjipdbrsvouj.supabase.co', PUB = 'sb_publishable_YTjhQie46agXVt3m1aLSIA_m1hG7b85';
+  const me = () => { try { const s = JSON.parse(localStorage.getItem('we-auth') || 'null'); return s && s.expires_at * 1000 > Date.now() + 20000 ? s : null; } catch { return null; } };
+  const db = async (path, body) => {
+    const s = me(), h = { apikey: PUB, 'Content-Type': 'application/json' }; if (s && body) h.Authorization = 'Bearer ' + s.access_token;
+    const r = await fetch(DB + '/rest/v1/' + path, { method: body ? 'POST' : 'GET', headers: h, body: body && JSON.stringify(body) }), t = await r.text(), j = t ? JSON.parse(t) : null;
+    if (!r.ok) throw new Error(j?.code === 'P0001' ? j.message : 'We could not reach the shop just now. Please order on WhatsApp instead.'); return j;
+  };
+  const say = (box, t) => { box.textContent = t || ''; box.hidden = !t; };
+  { const u = me()?.user; if (u) $$('[data-user]').forEach((e) => (e.textContent = (u.user_metadata?.name || u.email).split(/[ @]/)[0].slice(0, 16))); }
 
   /* cart */
   let lines = [];
@@ -54,7 +65,12 @@
   document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (ex) explore(false); if (!drawer.inert) menu(false); });
 
   /* quote form */
-  $('[data-quote]')?.addEventListener('submit', (e) => { e.preventDefault(); const f = new FormData(e.target); open(wa(`Hello Water Equation Solar, I would like a quote.\nName: ${f.get('name')}\nService: ${f.get('need')}\nLocation: ${f.get('place')}\nDetails: ${f.get('msg')}`), '_blank', 'noopener'); });
+  $('[data-quote]')?.addEventListener('submit', async (e) => {
+    e.preventDefault(); const form = e.target, f = new FormData(form), b = $('button', form), err = $('.err', form), ok = $('.good', form); b.disabled = true; say(err); say(ok);
+    try { await db('rpc/send_enquiry', { p_name: f.get('name'), p_phone: f.get('phone'), p_need: f.get('need'), p_place: f.get('place'), p_message: f.get('msg') }); form.reset(); say(ok, 'Thank you. We have your message and will contact you soon.'); }
+    catch (x) { say(err, x.message.replace('order on WhatsApp', 'message us on WhatsApp')); }
+    b.disabled = false;
+  });
 
   /* search page */
   const sp = $('[data-search]');
@@ -74,16 +90,40 @@
   /* cart page */
   const cp = $('[data-cart]');
   if (cp) {
-    const list = $('.cart-l', cp), send = $('[data-send]', cp), f = $$('input', cp);
-    const text = () => { const total = lines.reduce((s, x) => s + x.price * x.qty, 0), ask = lines.some((x) => !x.price); return ['Hello Water Equation Solar, I would like to order:', ...lines.map((x) => `- ${x.qty} x ${x.name}${x.price ? ` (${ksh(x.price)} each)` : ' (price please)'}`), total && `Total: ${ksh(total)}${ask ? ' plus items to be priced' : ''}`, f[0].value && 'Name: ' + f[0].value, f[1].value && 'Deliver to: ' + f[1].value].filter(Boolean).join('\n'); };
+    const list = $('.cart-l', cp), send = $('[data-send]', cp), form = $('[data-order]', cp), f = form.elements, err = $('.err', form), ups = $('.ups', cp); let offers = [], fresh = '';
+    const total = (l) => l.reduce((s, x) => s + x.price * x.qty, 0);
+    const text = (l, ref) => { const t = total(l), ask = l.some((x) => !x.price); return [ref ? `Hello Water Equation Solar, I have placed order ${ref}:` : 'Hello Water Equation Solar, I would like to order:', ...l.map((x) => `- ${x.qty} x ${x.name}${x.price ? ` (${ksh(x.price)} each)` : ' (price please)'}`), t && `Total: ${ksh(t)}${ask ? ' plus items to be priced' : ''}`, f.name.value && 'Name: ' + f.name.value, f.town.value && 'Deliver to: ' + f.town.value].filter(Boolean).join('\n'); };
     const draw = () => {
       $('.cart', cp).hidden = !lines.length; $('.none', cp).hidden = !!lines.length;
-      $('[data-total]', cp).textContent = ksh(lines.reduce((s, x) => s + x.price * x.qty, 0)); $('[data-ask]', cp).hidden = !lines.some((x) => !x.price); send.href = wa(text());
+      $('[data-total]', cp).textContent = ksh(total(lines)); $('[data-ask]', cp).hidden = !lines.some((x) => !x.price); send.href = wa(text(lines));
       const step = (x, n) => { x.qty += n; if (x.qty < 1) lines = lines.filter((y) => y !== x); save(); draw(); };
       list.replaceChildren(...lines.map((x) => el('li', {}, el('img', { src: x.image, alt: '', width: 76, height: 76 }), el('div', {}, el('a', { href: '/product/' + x.slug + '/' }, x.name), el('p', {}, x.price ? ksh(x.price) : 'Price on request')),
         el('div', { className: 'qty' }, el('button', { type: 'button', ariaLabel: 'One less ' + x.name, onclick: () => step(x, -1) }, '−'), el('span', {}, String(x.qty)), el('button', { type: 'button', ariaLabel: 'One more ' + x.name, onclick: () => step(x, 1) }, '+')), el('button', { type: 'button', className: 'del', onclick: () => step(x, -x.qty) }, 'Remove'))));
+      drawOffers();
     };
-    f.forEach((i) => (i.oninput = () => (send.href = wa(text())))); draw();
+    /* add-ons chosen by staff */
+    const live = 'https://filduybotjipdbrsvouj.supabase.co/storage/v1/object/public/site-images/', pic = (u) => { u = u.replace(/^https?:\/\/(www\.)?waterequationsolar\.com\/wp-content\/uploads\//i, ''); try { u = decodeURIComponent(u); } catch {} return /^https:/.test(u) ? u : live + u.normalize('NFKD').replace(/[^A-Za-z0-9._/-]+/g, '-'); };
+    const small = (u) => '/_vercel/image?url=' + encodeURIComponent(u) + '&w=160&q=70';
+    const drawOffers = async () => {
+      const key = lines.map((l) => l.slug).sort().join(); if (!offers.length || !lines.length) return (ups.hidden = true);
+      if (key !== fresh) { fresh = key; drawOffers.map = await db('products?select=id,slug,type:site_categories!products_type_slug_fkey(slug,parent_slug)&slug=in.(' + lines.map((l) => l.slug).join() + ')').catch(() => []); }
+      const has = drawOffers.map || [], hit = offers.filter((o) => o.product && !lines.some((l) => l.slug === o.product.slug) && (o.rule === 'always' || (o.rule === 'product' ? has.some((p) => p.id === o.trigger_product_id) : has.some((p) => p.type && [p.type.slug, p.type.parent_slug].includes(o.category_slug))))).slice(0, 3);
+      ups.hidden = !hit.length;
+      $('ul', ups).replaceChildren(...hit.map((o) => { const p = o.product, price = Math.round(((+p.price || 0) * (100 - o.discount)) / 100), image = p.images?.[0] ? small(pic(p.images[0].src)) : '/logo.webp';
+        return el('li', {}, el('img', { src: image, alt: '', width: 64, height: 64 }), el('div', {}, el('strong', {}, p.name), el('small', {}, o.pitch), price ? ksh(price) + (o.discount ? ` (${o.discount}% off)` : '') : 'Price on request'), el('button', { type: 'button', className: 'btn amber', onclick: () => { lines.push({ slug: p.slug, name: p.name, price, image, qty: 1, upsell: o.id }); save(); draw(); } }, 'Add')); }));
+    };
+    { const u = me()?.user; if (u) { f.name.value = u.user_metadata?.name || ''; f.phone.value = u.user_metadata?.phone || ''; f.email.value = u.email || ''; } }
+    form.oninput = () => (send.href = wa(text(lines)));
+    form.onsubmit = async (e) => {
+      e.preventDefault(); const b = $('button', form); b.disabled = true; b.textContent = 'Placing your order…'; say(err);
+      try {
+        const r = await db('rpc/place_order', { p_items: lines.map((l) => ({ slug: l.slug, qty: l.qty, upsell: l.upsell })), p_name: f.name.value, p_phone: f.phone.value, p_town: f.town.value, p_email: f.email.value });
+        $('[data-ref]', cp).textContent = r.reference; $('[data-next]', cp).textContent = r.needs_price ? 'We will call you with the price of the items marked "price on request".' : 'Total: ' + ksh(r.total) + '. We will call you to confirm.'; $('[data-confirm]', cp).href = wa(text(r.items, r.reference));
+        lines = []; save(); draw(); $('.none', cp).hidden = true; $('.done', cp).hidden = false; $('.done', cp).scrollIntoView({ block: 'center' });
+      } catch (x) { say(err, x.message); }
+      b.disabled = false; b.textContent = 'Place order';
+    };
+    draw(); if (lines.length) db('upsells?select=id,rule,category_slug,trigger_product_id,pitch,discount,product:products!upsells_product_id_fkey(slug,name,price,images)&active=is.true&order=position').then((o) => { offers = o; drawOffers(); }).catch(() => {});
   }
   addEventListener('pageshow', (e) => { if (e.persisted) { read(); count(); } });
 })();

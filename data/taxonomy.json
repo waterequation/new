@@ -1,0 +1,618 @@
+{
+ "categories": [
+  {
+   "slug": "water-pumps",
+   "name": "Water Pumps",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Borehole, solar and diesel water pumps for homes, farms and institutions. Start with your borehole depth, water level and daily demand, then compare motor size, brand and price.",
+   "icon": "pump",
+   "topic": "water-pumps",
+   "service": "borehole-pumps-installation-in-kenya",
+   "synonyms": [
+    "water pumps",
+    "water pump"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 10
+  },
+  {
+   "slug": "submersible-borehole-pumps",
+   "name": "Submersible Borehole Pumps",
+   "short": null,
+   "parent_slug": "water-pumps",
+   "intro": "Submersible pumps that sit below the water level in a borehole and push water up to a tank or tower. Match the pump to tested yield, total head and casing diameter.",
+   "icon": "pump",
+   "topic": "water-pumps",
+   "service": null,
+   "synonyms": [
+    "submersible pumps",
+    "submersible pump",
+    "borehole pumps",
+    "borehole pump",
+    "submersible water pumps",
+    "submersible water pump",
+    "submersible borehole pump"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 20
+  },
+  {
+   "slug": "solar-water-pump",
+   "name": "Solar Water Pumps",
+   "short": null,
+   "parent_slug": "water-pumps",
+   "intro": "Pumps that run from solar panels, with a pump inverter or a DC controller. They suit irrigation, livestock and sites with weak or no grid power.",
+   "icon": "solarpump",
+   "topic": "solar-pumps",
+   "service": null,
+   "synonyms": [
+    "solar water pumps",
+    "solar water pump",
+    "solar pumps",
+    "solar pump",
+    "solar-powered water pumps",
+    "solar water pumping systems"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 30
+  },
+  {
+   "slug": "pump-motors",
+   "name": "Pump Motors",
+   "short": null,
+   "parent_slug": "water-pumps",
+   "intro": "Submersible motors for new boreholes and replacements. Check kilowatts, phase, frame size and rated current against your pump end before ordering.",
+   "icon": "motor",
+   "topic": "water-pumps",
+   "service": null,
+   "synonyms": [
+    "submersible motors",
+    "submersible motor",
+    "pump motor",
+    "pump motors"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 40
+  },
+  {
+   "slug": "diesel-water-pumps",
+   "name": "Diesel Water Pumps",
+   "short": null,
+   "parent_slug": "water-pumps",
+   "intro": "Engine-driven pumps for irrigation, dewatering and moving large volumes where there is no reliable electricity.",
+   "icon": "fuel",
+   "topic": "water-pumps",
+   "service": null,
+   "synonyms": [
+    "diesel water pumps",
+    "diesel water pump",
+    "diesel pumps"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 50
+  },
+  {
+   "slug": "solar-panels",
+   "name": "Solar Panels",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Monocrystalline solar panels from 200W to 750W for rooftops, solar pumping and backup systems. Compare wattage, brand and price per panel.",
+   "icon": "panel",
+   "topic": "solar-power",
+   "service": "solar-panels-installation-in-kenya",
+   "synonyms": [
+    "solar panels",
+    "solar panel",
+    "solar modules",
+    "pv panels"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 60
+  },
+  {
+   "slug": "solar-panels-under-500w",
+   "name": "Under 500W Panels",
+   "short": null,
+   "parent_slug": "solar-panels",
+   "intro": "Panels from 200W to 480W for small roofs, water heating support, lighting and replacements in older arrays.",
+   "icon": "panel",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 70
+  },
+  {
+   "slug": "solar-panels-500w-to-575w",
+   "name": "500W to 575W Panels",
+   "short": null,
+   "parent_slug": "solar-panels",
+   "intro": "Mid-to-high output monocrystalline panels used in most new home, business and pumping systems.",
+   "icon": "panel",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 80
+  },
+  {
+   "slug": "solar-panels-580w-and-above",
+   "name": "580W and Above Panels",
+   "short": null,
+   "parent_slug": "solar-panels",
+   "intro": "High-output panels that need fewer modules for the same array size. Check roof loading, frame size and inverter current limits first.",
+   "icon": "panel",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 90
+  },
+  {
+   "slug": "solar-panel-ranges",
+   "name": "Panel Ranges by Brand",
+   "short": null,
+   "parent_slug": "solar-panels",
+   "intro": "Choose by manufacturer when you already know the brand your installer prefers, then confirm the wattage on your quote.",
+   "icon": "panel",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 100
+  },
+  {
+   "slug": "solar-inverters",
+   "name": "Inverters & Controllers",
+   "short": "Inverters",
+   "parent_slug": null,
+   "intro": "Solar pump inverters, hybrid inverters and pump controllers. Size the inverter to the motor nameplate or household load, then check the solar input limits.",
+   "icon": "inverter",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [
+    "solar inverters",
+    "solar inverter",
+    "inverters"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 110
+  },
+  {
+   "slug": "solar-pump-inverters",
+   "name": "Solar Pump Inverters",
+   "short": null,
+   "parent_slug": "solar-inverters",
+   "intro": "Variable-speed drives that run three-phase borehole motors directly from solar panels, often with grid or generator as a second supply.",
+   "icon": "inverter",
+   "topic": "solar-pumps",
+   "service": null,
+   "synonyms": [
+    "solar pump inverters",
+    "solar pump inverter",
+    "pump inverter",
+    "solar pump controller",
+    "solar pump controllers",
+    "solar pumping inverter",
+    "sunverter"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 120
+  },
+  {
+   "slug": "hybrid-inverters",
+   "name": "Hybrid Inverters",
+   "short": null,
+   "parent_slug": "solar-inverters",
+   "intro": "Inverters that combine solar, battery and grid for homes and offices that need backup power.",
+   "icon": "inverter",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [
+    "hybrid inverter",
+    "hybrid inverters"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 130
+  },
+  {
+   "slug": "solar-batteries",
+   "name": "Batteries & Backup",
+   "short": "Batteries",
+   "parent_slug": null,
+   "intro": "Lithium batteries and complete power backup systems. Work out the energy you need overnight in kilowatt-hours before choosing a capacity.",
+   "icon": "battery",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [
+    "solar batteries",
+    "solar battery",
+    "lithium batteries",
+    "lithium battery"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 140
+  },
+  {
+   "slug": "lithium-batteries",
+   "name": "Lithium Batteries",
+   "short": null,
+   "parent_slug": "solar-batteries",
+   "intro": "Lithium storage for solar homes and businesses, from 5kWh upwards.",
+   "icon": "battery",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 150
+  },
+  {
+   "slug": "power-backup-systems",
+   "name": "Power Backup Systems",
+   "short": null,
+   "parent_slug": "solar-batteries",
+   "intro": "Inverter and battery packages that keep essential circuits running during outages.",
+   "icon": "zap",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [
+    "power backup systems",
+    "power backup system",
+    "backup power system"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 160
+  },
+  {
+   "slug": "solar-water-heater",
+   "name": "Solar Water Heaters",
+   "short": "Water Heaters",
+   "parent_slug": null,
+   "intro": "Solar water heaters for homes, apartments and hotels. Choose capacity by the number of people using hot water, and check your roof and water quality.",
+   "icon": "heater",
+   "topic": "solar-water-heating",
+   "service": null,
+   "synonyms": [
+    "solar water heaters",
+    "solar water heater",
+    "solar water heating",
+    "solar water heating systems"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 170
+  },
+  {
+   "slug": "borehole-supplies",
+   "name": "Borehole Supplies",
+   "short": "Borehole",
+   "parent_slug": null,
+   "intro": "Pipes and cable for equipping or servicing a borehole. Match pipe size to flow and cable size to motor current and depth.",
+   "icon": "pipe",
+   "topic": "boreholes",
+   "service": "borehole-pumps-installation-in-kenya",
+   "synonyms": [],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 180
+  },
+  {
+   "slug": "borehole-pipes",
+   "name": "Borehole Pipes",
+   "short": null,
+   "parent_slug": "borehole-supplies",
+   "intro": "uPVC drop pipes for submersible pump installations, sold per length.",
+   "icon": "pipe",
+   "topic": "boreholes",
+   "service": null,
+   "synonyms": [
+    "borehole pipes",
+    "borehole pipe",
+    "drop pipes",
+    "uPVC borehole pipes"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 190
+  },
+  {
+   "slug": "submersible-cable",
+   "name": "Submersible Cable",
+   "short": null,
+   "parent_slug": "borehole-supplies",
+   "intro": "Drop cable for submersible motors. The right size depends on motor current and the full run from the control panel to the pump.",
+   "icon": "cable",
+   "topic": "boreholes",
+   "service": null,
+   "synonyms": [
+    "submersible cable",
+    "submersible cables",
+    "drop cable"
+   ],
+   "quote_only": false,
+   "show_in_nav": true,
+   "position": 200
+  },
+  {
+   "slug": "cable-management",
+   "name": "Cable Management",
+   "short": "Cabling",
+   "parent_slug": null,
+   "intro": "Cable trays and trunking that keep electrical wiring supported, separated and protected.",
+   "icon": "cable",
+   "topic": "solar-power",
+   "service": null,
+   "synonyms": [
+    "cable trays",
+    "cable trunking",
+    "cable tray"
+   ],
+   "quote_only": false,
+   "show_in_nav": false,
+   "position": 210
+  },
+  {
+   "slug": "steel-water-tanks",
+   "name": "Steel Water Tanks",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Pressed steel, galvanized and mesh water tanks made to order. Tell us the capacity, tower height and county and we will quote.",
+   "icon": "tank",
+   "topic": "tanks",
+   "service": "fabricated-steel-water-tank-installation-in-kenya",
+   "synonyms": [],
+   "quote_only": true,
+   "show_in_nav": true,
+   "position": 220
+  },
+  {
+   "slug": "irrigation-equipment",
+   "name": "Irrigation Equipment",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Drip kits, rain hose, sprinklers and filters, designed around your crop, acreage and water source.",
+   "icon": "drop",
+   "topic": "irrigation",
+   "service": "irrigation-equipment-installation-in-kenya",
+   "synonyms": [],
+   "quote_only": true,
+   "show_in_nav": true,
+   "position": 230
+  },
+  {
+   "slug": "water-purification-systems",
+   "name": "Water Purification",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Treatment systems chosen from a water test, for homes, schools, hotels and borehole owners.",
+   "icon": "filter",
+   "topic": "water-treatment",
+   "service": "water-purification-systems-installation-in-kenya",
+   "synonyms": [],
+   "quote_only": true,
+   "show_in_nav": true,
+   "position": 240
+  },
+  {
+   "slug": "dam-liners",
+   "name": "Dam Liners",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Dam liners for water pans, fish ponds and farm reservoirs, sized from your pond length, width and depth.",
+   "icon": "waves",
+   "topic": "irrigation",
+   "service": null,
+   "synonyms": [],
+   "quote_only": true,
+   "show_in_nav": true,
+   "position": 250
+  },
+  {
+   "slug": "greenhouses-and-dryers",
+   "name": "Greenhouses & Solar Dryers",
+   "short": null,
+   "parent_slug": null,
+   "intro": "Metallic greenhouses, covers and solar dryers for vegetables, fruit and coffee.",
+   "icon": "sprout",
+   "topic": "irrigation",
+   "service": null,
+   "synonyms": [],
+   "quote_only": true,
+   "show_in_nav": true,
+   "position": 260
+  }
+ ],
+ "brands": [
+  {
+   "slug": "grundfos-pump",
+   "name": "Grundfos",
+   "match": "grundfos",
+   "aliases": [
+    "grundfos-pumps",
+    "grundfos"
+   ],
+   "position": 10
+  },
+  {
+   "slug": "empower-pumps",
+   "name": "Empower",
+   "match": "empower",
+   "aliases": [
+    "empower"
+   ],
+   "position": 20
+  },
+  {
+   "slug": "genvik-pumps",
+   "name": "Genvik",
+   "match": "genvik",
+   "aliases": [],
+   "position": 30
+  },
+  {
+   "slug": "franklin-pumps",
+   "name": "Franklin",
+   "match": "franklin",
+   "aliases": [
+    "franklin"
+   ],
+   "position": 40
+  },
+  {
+   "slug": "cri-pumps",
+   "name": "CRI",
+   "match": "cri",
+   "aliases": [
+    "cri"
+   ],
+   "position": 50
+  },
+  {
+   "slug": "rg-pumps",
+   "name": "RG",
+   "match": "rg",
+   "aliases": [
+    "rg",
+    "rg-water-pumps"
+   ],
+   "position": 60
+  },
+  {
+   "slug": "varuna-pumps",
+   "name": "Varuna",
+   "match": "varuna",
+   "aliases": [],
+   "position": 70
+  },
+  {
+   "slug": "pedrollo",
+   "name": "Pedrollo",
+   "match": "pedrollo",
+   "aliases": [],
+   "position": 80
+  },
+  {
+   "slug": "dayliff",
+   "name": "Dayliff",
+   "match": "dayliff",
+   "aliases": [],
+   "position": 90
+  },
+  {
+   "slug": "veichi",
+   "name": "Veichi",
+   "match": "veichi|sunverter",
+   "aliases": [],
+   "position": 100
+  },
+  {
+   "slug": "hober",
+   "name": "Hober",
+   "match": "hober",
+   "aliases": [
+    "hober-inverter"
+   ],
+   "position": 110
+  },
+  {
+   "slug": "srne",
+   "name": "SRNE",
+   "match": "srne",
+   "aliases": [
+    "srne-battery",
+    "srne-inverter",
+    "srne-inverters",
+    "srne-lithium-battery"
+   ],
+   "position": 120
+  },
+  {
+   "slug": "jinko-solar",
+   "name": "Jinko Solar",
+   "match": "jinko|jkm",
+   "aliases": [],
+   "position": 130
+  },
+  {
+   "slug": "ja-solar",
+   "name": "JA Solar",
+   "match": "ja",
+   "aliases": [
+    "ja-mono"
+   ],
+   "position": 140
+  },
+  {
+   "slug": "longi-solar",
+   "name": "Longi Solar",
+   "match": "longi|himo",
+   "aliases": [],
+   "position": 150
+  },
+  {
+   "slug": "canadian-solar",
+   "name": "Canadian Solar",
+   "match": "canadian",
+   "aliases": [],
+   "position": 160
+  },
+  {
+   "slug": "phoenix-solar",
+   "name": "Phoenix Solar",
+   "match": "phoenix",
+   "aliases": [
+    "phoenix-solar-heater"
+   ],
+   "position": 170
+  },
+  {
+   "slug": "renepv-solar",
+   "name": "RenePV Solar",
+   "match": "renepv",
+   "aliases": [],
+   "position": 180
+  },
+  {
+   "slug": "hanti",
+   "name": "Hanti",
+   "match": "hanti",
+   "aliases": [
+    "hanti-solar"
+   ],
+   "position": 190
+  },
+  {
+   "slug": "seven-ss",
+   "name": "Seven SS",
+   "match": "seven ss",
+   "aliases": [
+    "seven-ss-stars"
+   ],
+   "position": 200
+  },
+  {
+   "slug": "solarmax",
+   "name": "Solarmax",
+   "match": "solarmax",
+   "aliases": [],
+   "position": 210
+  }
+ ]
+}

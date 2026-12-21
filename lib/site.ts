@@ -1,18 +1,13 @@
+import settings from '@/data/settings.json';
+/** Edited in the dashboard under Homepage & menus, Business contact settings. */
+const C = settings.contact;
 export const SITE = {
   name: 'Water Equation Solar',
   legal: 'Water Equation & Solar System Ltd',
   tagline: 'All About Your Flow.',
   url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://waterequationsolar.com').replace(/\/$/, ''),
-  phone: '+254 738 344 112',
-  tel: '+254738344112',
-  wa: '254738344112',
-  email: 'info@waterequationsolar.com',
-  address: 'Avon Business Park, Industrial Area, Nairobi',
-  hours: 'Mon to Fri, 9am to 5pm',
-  facebook: 'https://web.facebook.com/waterequationsolarsystem',
-  tiktok: 'https://www.tiktok.com/@waterequationtv',
-  youtube: 'https://www.youtube.com/@WaterEquationTV',
-  map: 'https://maps.app.goo.gl/ngaKQgbnH93gnhvb8',
+  phone: C.phone, tel: '+' + C.phone.replace(/\D/g, ''), wa: C.whatsapp.replace(/\D/g, ''), email: C.email, address: C.address, hours: C.hours,
+  facebook: C.facebook, tiktok: C.tiktok, youtube: C.youtube, map: C.map,
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.785878579932!2d36.83601607306225!3d-1.3034765356411446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f4f22b1f34617%3A0xdf59e44603842acc!2sWater%20Equation%20%26%20Solar%20System!5e0!3m2!1sen!2ske!4v1797856532006!5m2!1sen!2ske',
 };
 export const SUPABASE_IMAGES = 'https://filduybotjipdbrsvouj.supabase.co/storage/v1/object/public/site-images/';
