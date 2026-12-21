@@ -1,5 +1,5 @@
 import { Img } from './Img';
-import { ChevronDown, ChevronRight, House, LayoutGrid, ShoppingCart, MapPin, Phone, Search, Truck, FileText, BadgePercent, UserRound, Flame, Package, BadgeCheck } from 'lucide-react';
+import { ChevronDown, ChevronRight, House, LayoutGrid, ShoppingCart, MapPin, Phone, Search, Truck, FileText, BadgePercent, UserRound, Flame, Package, BadgeCheck, BookOpen, Building2, HardHat } from 'lucide-react';
 import { CATEGORIES, counties, deals, inCat, stocked, stockedKids, topBrands, topPick } from '@/lib/catalog';
 import { SERVICES, type Cat } from '@/lib/taxonomy';
 import { SITE, img, ksh, wa } from '@/lib/site';
@@ -29,8 +29,16 @@ function DealsMega() {
   return <div className="mega dealm"><ul>{tiles.map(([I, a, b, h]) => <li key={h}><a href={h}><span className="ibox big"><I size={23} strokeWidth={2} aria-hidden /></span><span><b>{a}</b><small>{b}</small></span></a></li>)}</ul>
     {best && <div className="mega-p"><span className="tag">Biggest saving</span><a href={best.href} className="mega-pi"><span className="off">−{best.off}%</span><Img card widths={[320]} src={img(best.images[0].src)} alt={best.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={best.href}>{best.name}</a><p><strong>{ksh(best.price)}</strong><del>{ksh(best.was)}</del></p><a className="btn amber wide" href="/deals/">See all deals <ChevronRight size={16} aria-hidden /></a></div>}</div>;
 }
+/** Everything that does not fit in the bar, so the bar never runs off the screen however many categories are switched on. */
+function MoreMega({ cats }: { cats: Cat[] }) {
+  const links: [typeof Flame, string, string][] = [[HardHat, 'Our projects', '/projects/'], [Building2, 'About us', '/about/'], [BookOpen, 'Guides and news', '/news/'], [Package, 'New arrivals', '/new-arrivals/'], [BadgeCheck, 'Shop by brand', '/brand/'], [Phone, 'Contact us', '/contact/']];
+  return <div className="mega morem"><div>{cats.length > 0 && <><p className="more-t">More categories</p><ul className="mega-k">{cats.map((c) => <li key={c.slug}><a href={url(c)}><span className="ibox big"><Icon name={c.icon} size={22} /></span><span><b>{c.name}</b><small>{inCat(c.slug).length ? n(inCat(c.slug).length) : 'Made to order'}</small></span></a></li>)}</ul></>}</div>
+    <div className="mega-b"><p>Company</p><ul>{links.map(([I, t, h]) => <li key={h}><a href={h}><I size={17} aria-hidden />{t}</a></li>)}</ul></div>
+    <div className="mega-p"><span className="tag">Need help choosing?</span><p className="more-p">Tell us your borehole depth, water use or power bill. We recommend a system and send a price.</p><a className="btn amber wide" href={wa('Hello Water Equation Solar, please help me choose the right system.')} target="_blank" rel="noopener"><WhatsApp size={18} /> WhatsApp us</a></div></div>;
+}
+const BAR = 5;
 export default function Header() {
-  const nav = stocked.filter((c) => c.nav !== false);
+  const on = CATEGORIES.filter((c) => c.nav !== false), nav = on.filter((c) => inCat(c.slug).length).slice(0, BAR), rest = on.filter((c) => !nav.includes(c));
   return <header>
     <div className="top"><div className="wrap"><span><Truck size={15} aria-hidden /> Supply and installation across Kenya</span><nav aria-label="Help"><a href="/news/">Guides</a><a href="/contact/">Contact us</a><a href="/refund_returns/">Returns</a></nav></div></div>
     <div className="bar wrap">
@@ -41,7 +49,7 @@ export default function Header() {
         <a className="hd-act q" href="/contact/"><span className="hd-ic amber"><FileText size={21} strokeWidth={1.7} aria-hidden /></span><span className="hd-tx"><small>Installation</small><strong>Get a quote</strong></span></a><a className="hd-act acc" href="/account/" aria-label="My account"><span className="hd-ic amber"><UserRound size={22} strokeWidth={2.2} aria-hidden /></span><span className="hd-tx"><small>Hello,</small><strong data-user>Sign in</strong></span></a><CartLink /></div>
     </div>
     <div className="nav"><div className="wrap"><Explore><ul>{CATEGORIES.map((c) => <li key={c.slug}><a href={url(c)}><Icon name={c.icon} /><span>{c.name}</span>{stockedKids(c).length > 0 && <ChevronRight size={15} aria-hidden />}</a>{stockedKids(c).length > 0 && <ul>{stockedKids(c).map((k) => <li key={k.slug}><a href={url(k)}>{k.name}</a></li>)}</ul>}</li>)}</ul><a className="all" href="/product-category/">View all categories →</a></Explore>
-      <nav aria-label="Main navigation"><ul>{nav.map((c) => <li key={c.slug}><a href={url(c)}>{c.short ?? c.name}<ChevronDown size={14} aria-hidden /></a><Mega c={c} /></li>)}<li><a href="/services/">Services<ChevronDown size={14} aria-hidden /></a><ServicesMega /></li><li className="deal"><a href="/deals/"><BadgePercent size={17} aria-hidden />Deals<ChevronDown size={14} aria-hidden /></a><DealsMega /></li></ul></nav></div></div>
+      <nav aria-label="Main navigation"><ul>{nav.map((c) => <li key={c.slug}><a href={url(c)}>{c.short ?? c.name}<ChevronDown size={14} aria-hidden /></a><Mega c={c} /></li>)}<li><a href="/services/">Services<ChevronDown size={14} aria-hidden /></a><ServicesMega /></li><li><a href="/product-category/">More<ChevronDown size={14} aria-hidden /></a><MoreMega cats={rest} /></li><li className="deal"><a href="/deals/"><BadgePercent size={17} aria-hidden />Deals<ChevronDown size={14} aria-hidden /></a><DealsMega /></li></ul></nav></div></div>
   </header>;
 }
 /** Phone menu drawer and bottom bar. */
