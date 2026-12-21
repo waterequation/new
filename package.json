@@ -3,17 +3,17 @@
   "private": true,
   "version": "1.0.0",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "scripts": {
     "sync": "node scripts/sync-products.mjs",
     "dev": "next dev",
-    "build": "node scripts/sync-products.mjs --soft && next build",
-    "start": "next start",
-    "audit": "node scripts/audit.mjs"
+    "build": "node scripts/sync-products.mjs --soft && next build && node scripts/optimize.mjs",
+    "start": "node scripts/serve.mjs",
+    "audit": "node scripts/audit.mjs",
+    "redirects": "node scripts/vercel-config.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/figtree": "^5.3.1",
     "lucide-react": "^1.94.0",
     "next": "^16.5.3",
     "node-html-parser": "^9.0.22",

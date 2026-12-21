@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Img } from '@/components/Img';
 import { counties, docBySlug, docs, inCat } from '@/lib/catalog';
 import { linkedDocs, relatedDocs, relatedProducts } from '@/lib/linker';
 import { SERVICES, TOPICS, catBySlug } from '@/lib/taxonomy';
@@ -23,7 +23,7 @@ export default async function Page({ params }: P) {
   const org = { '@id': SITE.url + '/#org' };
   return <div className="wrap"><Crumbs items={crumbs} /><div className={legal ? 'art solo' : 'art'}><article className="card pad prose"><h1>{d.title}</h1>
       {d.type === 'post' && <p className="meta">By {d.author} · Updated <time dateTime={d.modified.slice(0, 10)}>{day(d.modified)}</time></p>}
-      {!legal && d.image && !L.html.slice(0, 1500).includes('<img') && <Image className="lead-i" src={img(d.image)} alt={autoAlt(d.title, d.imageAlt)} width={860} height={484} sizes="(max-width:900px) 92vw, 860px" priority />}
+      {!legal && d.image && !L.html.slice(0, 1500).includes('<img') && <Img className="lead-i" widths={[480, 828]} src={img(d.image)} alt={autoAlt(d.title, d.imageAlt)} width={860} height={484} sizes="(max-width:900px) 92vw, 860px" priority />}
       {!legal && heads.length > 4 && <details className="toc"><summary>On this page</summary><ol>{heads.map(([id, t]) => <li key={id}><a href={'#' + id}>{t}</a></li>)}</ol></details>}
       <div dangerouslySetInnerHTML={{ __html: L.html }} /></article>
     {!legal && <aside><div className="card pad ask"><strong>Get a price for your site</strong><p>Tell us what you need and where. We reply with a recommendation and a quote.</p><a className="btn orange wide" href={wa(`Hello Water Equation Solar, I have read "${d.title}" and would like a quote.`)} target="_blank" rel="noopener"><WhatsApp /> WhatsApp us</a><a className="btn line wide" href={`tel:${SITE.tel}`}>Call {SITE.phone}</a></div>

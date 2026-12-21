@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { ClipboardCheck, FileText, RotateCcw, ShieldCheck, Wrench } from 'lucide-react';
 import { CATEGORIES, brands, deals, docBySlug, inCat, newest, posts, productBySlug, stocked, type Product } from '@/lib/catalog';
 import { SERVICES } from '@/lib/taxonomy';
@@ -7,6 +6,7 @@ import { SITE, img, ksh, wa } from '@/lib/site';
 import { Grid, GuideCard, HelpBand, ProductCard, Sec, alt, orderText } from '@/components/Ui';
 import { Hero, Tabs } from '@/components/Client';
 import { Icon, WhatsApp } from '@/components/Icon';
+import { Img } from '@/components/Img';
 
 export const metadata: Metadata = { alternates: { canonical: '/' }, description: 'Buy water pumps, solar panels, inverters, batteries and water heaters in Nairobi, with installation across Kenya. Compare prices in KSh and get a quote on WhatsApp.' };
 const pick = (...s: string[]) => s.map((x) => productBySlug.get(x)).filter((x): x is Product => !!x);
@@ -22,7 +22,7 @@ export default function Home() {
   const featured = pick('grundfos-pump-7-5kw-10hp', 'solar-panel-545w-jinko', 'veichi-solar-water-pumping-inverter-kenya', 'srne-lithium-battery-5kwh', 'seven-ss-solar-water-heater', 'pedrollo-4sr1-42-1-1kw-pump-end-complete-with-1-1kw-motor', 'solar-water-pump-in-kenya', 'upvc-borehole-pipes-in-kenya', 'empower-pump-7-5kw-10hp', 'power-backup-system-5kwh');
   const intro = docBySlug.get('about');
   return <div className="wrap">
-    <div className="herobox"><Hero slides={hero.map((p, i) => <div key={p.slug} className="sl"><div className="sl-t"><span className="tag">{p.type.name}</span><h2>{p.name}</h2><ul>{p.bullets.slice(0, 3).map((b) => <li key={b}><ShieldCheck size={16} aria-hidden />{b}</li>)}</ul><p className="sl-p">{p.price ? ksh(p.price) : 'Ask for price'}{p.was > 0 && <del>{ksh(p.was)}</del>}</p><div><a className="btn orange" href={wa(orderText(p))} target="_blank" rel="noopener">Order on WhatsApp →</a><a className="ul" href={p.href}>View details</a></div></div><div className="sl-i"><Image src={img(p.images[0].src)} alt={alt(p)} width={620} height={620} sizes="(max-width:900px) 80vw, 520px" priority={i === 0} /></div></div>)} />
+    <div className="herobox"><Hero slides={hero.map((p, i) => <div key={p.slug} className="sl"><div className="sl-t"><span className="tag">{p.type.name}</span><h2>{p.name}</h2><ul>{p.bullets.slice(0, 3).map((b) => <li key={b}><ShieldCheck size={16} aria-hidden />{b}</li>)}</ul><p className="sl-p">{p.price ? ksh(p.price) : 'Ask for price'}{p.was > 0 && <del>{ksh(p.was)}</del>}</p><div><a className="btn orange" href={wa(orderText(p))} target="_blank" rel="noopener">Order on WhatsApp →</a><a className="ul" href={p.href}>View details</a></div></div><div className="sl-i"><Img src={img(p.images[0].src)} alt={alt(p)} width={620} height={620} widths={[480, 640]} sizes="(max-width:760px) 92vw, 440px" priority={i === 0} later={i > 0} /></div></div>)} />
       <div className="tiles"><a className="tile a" href="/services/"><span className="tag">Installation</span><strong>We install what we sell</strong><p>Borehole pumps, solar, tanks, irrigation and water treatment, from site assessment to handover.</p><b>See our services →</b><Icon name="solarpump" size={92} /></a>
         <a className="tile b" href={wa('Hello Water Equation Solar, I would like a quote.')} target="_blank" rel="noopener"><span className="tag">Need a quote?</span><strong>Order on WhatsApp</strong><p>Send your site details and get a recommendation and a price.</p><b>{SITE.phone} →</b><WhatsApp size={92} /></a></div></div>
     <section className="card pad intro"><h1>Water pumps, solar systems and installation in Kenya</h1><p><strong>{SITE.legal}</strong> supplies and installs <a href="/product-category/water-pumps/">water pumps</a>, <a href="/product-category/solar-panels/">solar panels</a>, <a href="/product-category/solar-inverters/">inverters</a>, <a href="/product-category/solar-batteries/">batteries</a> and <a href="/product-category/solar-water-heater/">solar water heaters</a> from {SITE.address}. We also build steel tanks, set up irrigation and treat water for homes, farms, businesses and institutions. {intro && <a href="/about/">More about us</a>}</p></section>
@@ -32,7 +32,7 @@ export default function Home() {
     <Sec title="Shop by job" more={['All services', '/services/']}><div className="jobs card">{JOBS.map(([a, b, i, h], k) => <a key={a} href={h}><span className={k % 3 ? 'ibox big' : 'ibox big fill'}><Icon name={i} size={24} /></span><strong>{a}</strong><small>{b}</small></a>)}</div></Sec>
     {deals.length > 3 && <Sec title="Today's deals" more={['View all', '/deals/']}><Grid items={deals.slice(0, 8)} /></Sec>}
     <Sec title="Browse categories" more={['All categories', '/product-category/']}><div className="cats">{CATEGORIES.map((c) => <a key={c.slug} href={`/product-category/${c.slug}/`}><span className="ibox big"><Icon name={c.icon} size={24} /></span>{c.name}</a>)}</div></Sec>
-    <Sec title="Installation services" more={['All services', '/services/']}><div className="svcs">{SERVICES.map((s) => <a key={s.key} href={`/${s.slug}/`}><Image src={img(s.image)} alt={s.name} width={320} height={220} sizes="(max-width:600px) 92vw, 260px" /><strong>{s.name}</strong><p>{s.blurb}</p></a>)}</div></Sec>
+    <Sec title="Installation services" more={['All services', '/services/']}><div className="svcs">{SERVICES.map((s) => <a key={s.key} href={`/${s.slug}/`}><Img widths={[320, 480]} src={img(s.image)} alt={s.name} width={320} height={220} sizes="(max-width:600px) 92vw, 260px" /><strong>{s.name}</strong><p>{s.blurb}</p></a>)}</div></Sec>
     <HelpBand />
     <Sec title="Shop by brand" more={['All brands', '/brand/']}><div className="chips">{brands.map((b) => <a key={b.slug} href={`/brand/${b.slug}/`}>{b.name}<span>{b.count}</span></a>)}</div></Sec>
     <Sec title="Guides for buyers and farmers" more={['All guides', '/news/']}><div className="guides">{posts.slice(0, 6).map((d) => <GuideCard key={d.slug} d={d} />)}</div></Sec>

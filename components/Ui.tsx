@@ -1,9 +1,9 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 import type { Doc, Product } from '@/lib/catalog';
 import { abs, img, ksh, wa, webp } from '@/lib/site';
 import { AddButton, BuyNow } from './Cart';
 import { WhatsApp } from './Icon';
+import { Img } from './Img';
 
 export const Ld = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
 export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160) });
@@ -12,12 +12,12 @@ export const alt = (p: Product) => p.images[0]?.alt || p.name;
 
 export function Price({ p }: { p: Product }) { return <p className="price">{p.was > 0 && <del>{ksh(p.was)}</del>}<strong>{p.price ? ksh(p.price) : 'Ask for price'}</strong></p>; }
 export function ProductCard({ p, priority }: { p: Product; priority?: boolean }) {
-  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{p.off > 0 && <span className="off">−{p.off}%</span>}<Image src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} sizes="(max-width:600px) 46vw, 300px" priority={priority} /></a>
+  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{p.off > 0 && <span className="off">−{p.off}%</span>}<Img src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} widths={[320, 480]} sizes="(max-width:760px) 46vw, 310px" priority={priority} /></a>
     <div className="pc-b"><a className="pc-c" href={`/product-category/${p.type.slug}/`}>{p.type.name}</a><h3><a href={p.href}>{p.name}</a></h3><Price p={p} /><p className={p.inStock ? 'stock' : 'stock no'}>{p.inStock ? 'In stock' : 'Out of stock'}</p>
       <div className="pc-a"><BuyNow item={line(p)} className="pill" label={p.price ? 'Buy now' : 'Get price'} /><AddButton item={line(p)} /><a className="round blue" href={wa(orderText(p))} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}><WhatsApp size={18} /></a></div></div></article>;
 }
-export const Grid = ({ items }: { items: Product[] }) => <div className="grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>;
-export function GuideCard({ d }: { d: Doc }) { return <article className="gc">{d.image && <Image src={img(d.image)} alt={d.title} width={380} height={214} sizes="(max-width:600px) 92vw, 380px" />}<div><h3><a href={`/${d.slug}/`}>{d.title}</a></h3><p>{d.description}</p></div></article>; }
+export const Grid = ({ items, eager = 0 }: { items: Product[]; eager?: number }) => <div className="grid">{items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < eager} />)}</div>;
+export function GuideCard({ d }: { d: Doc }) { return <article className="gc">{d.image && <Img src={img(d.image)} alt={d.title} width={380} height={214} widths={[320, 480]} sizes="(max-width:760px) 120px, 330px" />}<div><h3><a href={`/${d.slug}/`}>{d.title}</a></h3><p>{d.description}</p></div></article>; }
 export const List = ({ name, url, items }: { name: string; url: string; items: { name: string; href: string }[] }) => <Ld data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name, url: abs(url), isPartOf: { '@id': abs('/#web') }, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.name, url: abs(i.href) })) } }} />;
 export type Crumb = [name: string, href: string];
 export function Crumbs({ items }: { items: Crumb[] }) {
