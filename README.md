@@ -32,4 +32,6 @@ Keep the WordPress site and its hosting until traffic has settled on the new one
 
 A product's category comes from its name (`typeFor` in `lib/taxonomy.ts`), so it always has exactly one.
 
+Images stay in Supabase in their original format. Every image on a page is converted to WebP, resized and cached by the Next.js image service. Social preview images keep their original format, because some apps do not accept WebP.
+
 See `docs/seo.md` for the topical map, internal links and redirects.

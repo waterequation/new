@@ -48,3 +48,6 @@ export function autoAlt(title: string, written = '', detail = ''): string {
   if (!useless) return w.replace(/\s+/g, ' ');
   return detail && !title.toLowerCase().includes(detail.toLowerCase()) ? `${title}: ${detail}` : title;
 }
+
+/** WebP version of a stored image, made and cached by the Next.js image service. Width must be listed in next.config.ts. */
+export const webp = (src: string, w: 96 | 160 | 320 | 420 | 640 | 828 | 1200) => (/\.svg$/i.test(src) ? src : `/_next/image/?url=${encodeURIComponent(src)}&w=${w}&q=75`);

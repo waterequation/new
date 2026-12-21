@@ -1,12 +1,12 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import type { Doc, Product } from '@/lib/catalog';
-import { abs, img, ksh, wa } from '@/lib/site';
+import { abs, img, ksh, wa, webp } from '@/lib/site';
 import { AddButton, BuyNow } from './Cart';
 import { WhatsApp } from './Icon';
 
 export const Ld = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
-export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: img(p.images[0]?.src ?? '') });
+export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160) });
 export const orderText = (p: Product) => `Hello Water Equation Solar, I would like to order: ${p.name}${p.price ? ` (${ksh(p.price)})` : ''}.`;
 export const alt = (p: Product) => p.images[0]?.alt || p.name;
 

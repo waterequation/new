@@ -8,7 +8,7 @@ const to = (source: string, destination: string) => ({ source, destination, stat
 const config: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
-  images: { remotePatterns: [{ protocol: 'https', hostname: 'filduybotjipdbrsvouj.supabase.co', pathname: '/storage/v1/object/public/**' }], formats: ['image/webp'], minimumCacheTTL: 2678400 },
+  images: { remotePatterns: [{ protocol: 'https', hostname: 'filduybotjipdbrsvouj.supabase.co', pathname: '/storage/v1/object/public/**' }], formats: ['image/webp'], qualities: [75], deviceSizes: [420, 640, 828, 1200], imageSizes: [96, 160, 320], minimumCacheTTL: 2678400 },
   async redirects() {
     const listed = Object.entries({ ...map.duplicates, ...map.notFound, ...map.wordpress }).map(([a, b]) => to(a, b));
     // Brand pages used to exist twice, as /product-category/x and /brand/x.
