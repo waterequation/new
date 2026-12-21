@@ -12,7 +12,10 @@ const plain = (s) => !/[:(*]/.test(s);
 const redirects = list.map(([source, destination]) => source.startsWith('/wp-content/uploads/')
   ? { source: '/wp-content/uploads/:y/:m/:file', destination: destination.replace('$1', ':y/:m/:file'), type: 301 } : { source: source.replace('(.*)', '*'), destination, type: 301 });
 const glob = (s) => s.replace('(.*)', '**');
-const config = { trailingSlash: true, directoryListing: false, redirects, headers: v.headers.map((h) => ({ ...h, source: glob(h.source) })) };
+// Google Search Console ownership file. It must open at exactly this address, so it is left out of the short addresses below.
+const GOOGLE = 'googled6bcec568dc8d017.html';
+await writeFile('out/' + GOOGLE, 'google-site-verification: ' + GOOGLE);
+const config = { trailingSlash: true, cleanUrls: ['/', '/!(google*.html)', '/!(google*.html)/**'], directoryListing: false, redirects, headers: v.headers.map((h) => ({ ...h, source: glob(h.source) })) };
 await writeFile('out/serve.json', JSON.stringify(config));
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), root = path.resolve('out') + path.sep; let n = 0;
 const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.waterequationsolar.com').replace(/\/$/, '').replace('//waterequationsolar.com', '//www.waterequationsolar.com');
