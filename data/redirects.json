@@ -31,7 +31,7 @@
   },
   "wordpress": {
     "/checkout": "/cart/", "/my-account": "/contact/", "/payment": "/contact/", "/orders-tracking": "/contact/",
-    "/sitemap_index.xml": "/sitemap.xml", "/home": "/", "/home-2": "/", "/blog": "/news/", "/feed": "/news/", "/comments/feed": "/news/", "/wp-login.php": "/", "/wp-admin": "/",
+    "/sitemap_index.xml": "/sitemap.xml", "/product-sitemap.xml": "/sitemaps/products.xml", "/post-sitemap.xml": "/sitemaps/guides.xml", "/page-sitemap.xml": "/sitemaps/services.xml", "/product_cat-sitemap.xml": "/sitemaps/categories.xml", "/llm.txt": "/llms.txt", "/home": "/", "/home-2": "/", "/blog": "/news/", "/feed": "/news/", "/comments/feed": "/news/", "/wp-login.php": "/", "/wp-admin": "/",
     "/category/solar": "/news/topic/solar-power/", "/category/solar-panels": "/news/topic/solar-power/",
     "/category/solar-pumps": "/news/topic/solar-pumps/", "/category/borehole-pumps": "/news/topic/water-pumps/",
     "/category/empower-pumps": "/news/topic/water-pumps/", "/category/pumps": "/news/topic/water-pumps/",

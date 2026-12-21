@@ -17,7 +17,8 @@ export function ProductCard({ p, priority }: { p: Product; priority?: boolean })
       <div className="pc-a"><BuyNow item={line(p)} className="pill" label={p.price ? 'Buy now' : 'Get price'} /><AddButton item={line(p)} /><a className="round blue" href={wa(orderText(p))} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}><WhatsApp size={18} /></a></div></div></article>;
 }
 export const Grid = ({ items }: { items: Product[] }) => <div className="grid">{items.map((p) => <ProductCard key={p.slug} p={p} />)}</div>;
-export function GuideCard({ d }: { d: Doc }) { return <article className="gc">{d.image && <Image src={img(d.image)} alt="" width={380} height={214} sizes="(max-width:600px) 92vw, 380px" />}<div><h3><a href={`/${d.slug}/`}>{d.title}</a></h3><p>{d.description}</p></div></article>; }
+export function GuideCard({ d }: { d: Doc }) { return <article className="gc">{d.image && <Image src={img(d.image)} alt={d.title} width={380} height={214} sizes="(max-width:600px) 92vw, 380px" />}<div><h3><a href={`/${d.slug}/`}>{d.title}</a></h3><p>{d.description}</p></div></article>; }
+export const List = ({ name, url, items }: { name: string; url: string; items: { name: string; href: string }[] }) => <Ld data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name, url: abs(url), isPartOf: { '@id': abs('/#web') }, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.name, url: abs(i.href) })) } }} />;
 export type Crumb = [name: string, href: string];
 export function Crumbs({ items }: { items: Crumb[] }) {
   return <><nav className="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>{items.map(([n, h], i) => <span key={h}> / {i === items.length - 1 ? <b aria-current="page">{n}</b> : <a href={h}>{n}</a>}</span>)}</nav>

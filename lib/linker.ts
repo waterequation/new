@@ -16,8 +16,8 @@
 import { parse, HTMLElement, TextNode, type Node } from 'node-html-parser';
 import redirects from '@/data/redirects.json';
 import { ALL_CATS, TOPICS, SERVICES } from './taxonomy';
-import { docs, products, brands, inCat, type Doc, type Product } from './catalog';
-import { img, plain } from './site';
+import { docs, products, brands, inCat, missingImages, type Doc, type Product } from './catalog';
+import { autoAlt, img, plain } from './site';
 
 type Target = { href: string; topic: string; rank: number };
 const NEAR: Record<string, string[]> = {
@@ -98,7 +98,7 @@ function misleading(anchor: string, around: string, to: string, self: string): b
 const BLOCKED = new Set(['A', 'H2', 'H3', 'H4', 'TH', 'FIGCAPTION', 'BUTTON', 'IFRAME']);
 export type Linked = { html: string; out: string[]; auto: number };
 
-export function linkHtml(html: string, self: string, topic: string, words: number): Linked {
+export function linkHtml(html: string, self: string, topic: string, words: number, title: string): Linked {
   const root = parse(html);
   const out = new Set<string>();
   for (const a of root.querySelectorAll('a')) {
@@ -111,10 +111,17 @@ export function linkHtml(html: string, self: string, topic: string, words: numbe
     else { a.setAttribute('href', to); a.removeAttribute('rel'); a.removeAttribute('target'); out.add(path!); }
   }
   for (const h of root.querySelectorAll('h1')) h.tagName = 'H2';
-  for (const i of root.querySelectorAll('img')) {
-    i.setAttribute('src', img(i.getAttribute('src') ?? '')); i.setAttribute('loading', 'lazy'); i.setAttribute('decoding', 'async');
+  let under = ''; const usedAlt = new Set<string>();
+  for (const i of root.querySelectorAll('h2, h3, img')) {
+    if (i.tagName !== 'IMG') { under = plain(i.innerHTML).slice(0, 80); continue; }
+    const src = img(i.getAttribute('src') ?? '');
+    if (missingImages.has(src.split('/site-images/')[1] ?? '')) { i.remove(); continue; }
+    i.setAttribute('src', src); i.setAttribute('loading', 'lazy'); i.setAttribute('decoding', 'async');
     i.removeAttribute('srcset'); i.removeAttribute('class');
-    if (!i.getAttribute('alt')) i.setAttribute('alt', '');
+    let a = autoAlt(title, i.getAttribute('alt') ?? '', under);
+    if (usedAlt.has(a)) a = autoAlt(title, '', under);
+    for (let n = 2, b = a; usedAlt.has(a); n++) a = `${b}, photo ${n}`;
+    usedAlt.add(a); i.setAttribute('alt', a.replace(/"/g, '&quot;'));
   }
   for (const f of root.querySelectorAll('iframe')) { f.setAttribute('loading', 'lazy'); f.setAttribute('title', 'Video'); f.setAttribute('allowfullscreen', ''); }
   for (const t of root.querySelectorAll('table')) { t.insertAdjacentHTML('beforebegin', '<div class="scroll">' + t.outerHTML + '</div>'); t.remove(); }
@@ -175,8 +182,8 @@ const ranked = (href: string, kind: 'doc' | 'product') => {
 };
 
 /* ---------- sitewide graph, so no page is left without links ---------- */
-export const linkedDocs = new Map<string, Linked>(docs.map((d) => [d.slug, linkHtml(d.html, `/${d.slug}/`, d.cluster, d.words)]));
-export const linkedProducts = new Map<string, Linked>(products.map((p) => [p.slug, linkHtml(p.html, p.href, p.type.topic, p.text.split(' ').length)]));
+export const linkedDocs = new Map<string, Linked>(docs.map((d) => [d.slug, linkHtml(d.html, `/${d.slug}/`, d.cluster, d.words, d.title)]));
+export const linkedProducts = new Map<string, Linked>(products.map((p) => [p.slug, linkHtml(p.html, p.href, p.type.topic, p.text.split(' ').length, p.name)]));
 const RELATED = 5;
 const related = new Map<string, string[]>();
 const inbound = new Map<string, number>(items.map((i) => [i.href, 0]));

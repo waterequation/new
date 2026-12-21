@@ -23,6 +23,14 @@ Links are written into the HTML at build time as normal `<a href>` elements.
 
 New articles and products are linked on the next build. To add a phrase, edit `synonyms` in `lib/taxonomy.ts` or `EXTRA` in `lib/linker.ts`.
 
+## Machine-readable files
+
+- `/sitemap.xml` is an index of six groups: products, categories, brands, services, guides, pages. Products and guides include their images.
+- `/robots.txt` allows everything and points at the sitemap. Cloudflare adds its own rules in front of it while its managed robots.txt setting is on.
+- `/llms.txt` summarises the business, categories, prices and guides for AI assistants. `/llm.txt` redirects to it. Google does not use this file.
+- Structured data: Organization and Store, WebSite, BreadcrumbList, Product with Offer, Article, Service, FAQPage, CollectionPage with ItemList, AboutPage, ContactPage.
+- Image alt text comes from the product or page title. In articles, a written alt is kept when it is descriptive; otherwise the title and nearest heading are used.
+
 ## Search Console issues and what changed
 
 | Issue (21 Dec 2026) | Pages | Change |
