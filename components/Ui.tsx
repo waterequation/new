@@ -6,13 +6,13 @@ import { WhatsApp } from './Icon';
 import { Img } from './Img';
 
 export const Ld = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
-export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160) });
+export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160, true) });
 export const orderText = (p: Product) => `Hello Water Equation Solar, I would like to order: ${p.name}${p.price ? ` (${ksh(p.price)})` : ''}.`;
 export const alt = (p: Product) => p.images[0]?.alt || p.name;
 
 export function Price({ p }: { p: Product }) { return <p className="price">{p.was > 0 && <del>{ksh(p.was)}</del>}<strong>{p.price ? ksh(p.price) : 'Ask for price'}</strong></p>; }
 export function ProductCard({ p, priority, eager }: { p: Product; priority?: boolean; eager?: boolean }) {
-  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{badge(p) && <span className="flag">{badge(p)}</span>}{p.off > 0 && <span className="cut">−{p.off}%</span>}<Img src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} widths={[320, 480]} sizes="(max-width:760px) 44vw, 270px" priority={priority} eager={eager} /></a>
+  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{badge(p) && <span className="flag">{badge(p)}</span>}{p.off > 0 && <span className="cut">−{p.off}%</span>}<Img card src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} widths={[320, 480]} sizes="(max-width:760px) 44vw, 270px" priority={priority} eager={eager} /></a>
     <div className="pc-b"><a className="pc-c" href={`/product-category/${p.type.slug}/`}>{p.type.name}</a><h3><a href={p.href}>{p.name}</a></h3><Price p={p} /><p className={p.inStock ? 'stock' : 'stock no'}>{p.inStock ? 'In stock' : 'Out of stock'}</p>
       <div className="pc-a"><BuyNow item={line(p)} className="pill" label={p.price ? 'Buy now' : 'Get price'} /><AddButton item={line(p)} /><a className="round blue" href={wa(orderText(p))} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}><WhatsApp size={18} /></a></div></div></article>;
 }

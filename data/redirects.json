@@ -2,6 +2,8 @@
  "_note": "Old path (no trailing slash) -> new path. Grouped by the reason it is here.",
  "duplicates": {},
  "notFound": {
+  "/product-category/dayliff": "/product/dayliff-sunverter-4kw/",
+  "/brand/dayliff": "/product/dayliff-sunverter-4kw/",
   "/borehole-drilling-in-kenya": "/news/topic/boreholes/",
   "/borehole-drilling-in-nairobi": "/borehole-pumps-installation-in-nairobi/",
   "/borehole-drilling-in-kiambu": "/borehole-pumps-installation-in-kiambu/",

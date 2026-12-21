@@ -18,7 +18,7 @@ function Mega({ c }: { c: Cat }) {
     {kids.length ? <ul className="mega-k">{kids.map((k) => <li key={k.slug}><a href={url(k)}><span className="ibox"><Icon name={k.icon} size={18} /></span><span><b>{k.name}</b><small>{n(inCat(k.slug).length)}</small></span></a></li>)}</ul>
       : <ul className="mega-k">{inCat(c.slug).slice(0, 6).map((p) => <li key={p.slug}><a href={p.href}><span className="ibox"><Icon name={c.icon} size={18} /></span><span><b>{p.name}</b><small>{p.price ? ksh(p.price) : 'Ask for price'}</small></span></a></li>)}</ul>}</div>
     {tb.length > 0 && <div className="mega-b"><p>Top brands</p><ul>{tb.map((b) => <li key={b.slug}><a href={`/brand/${b.slug}/`}>{b.name}<span>{b.count}</span></a></li>)}</ul><a className="all" href="/brand/">All brands →</a></div>}
-    {pick && <div className="mega-p"><span className="tag">Top pick</span><a href={pick.href} className="mega-pi">{pick.off > 0 && <span className="off">−{pick.off}%</span>}<Img widths={[320]} src={img(pick.images[0].src)} alt={pick.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={pick.href}>{pick.name}</a><p><strong>{ksh(pick.price)}</strong>{pick.was > 0 && <del>{ksh(pick.was)}</del>}</p></div>}
+    {pick && <div className="mega-p"><span className="tag">Top pick</span><a href={pick.href} className="mega-pi">{pick.off > 0 && <span className="off">−{pick.off}%</span>}<Img card widths={[320]} src={img(pick.images[0].src)} alt={pick.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={pick.href}>{pick.name}</a><p><strong>{ksh(pick.price)}</strong>{pick.was > 0 && <del>{ksh(pick.was)}</del>}</p></div>}
   </div>;
 }
 function ServicesMega() {
@@ -27,7 +27,7 @@ function ServicesMega() {
 function DealsMega() {
   const best = deals[0], tiles: [typeof Flame, string, string, string][] = [[Flame, 'All deals', `${deals.length} products below their usual price`, '/deals/'], [Package, 'New arrivals', 'Latest stock in the shop', '/new-arrivals/'], [BadgeCheck, 'Shop by brand', 'Grundfos, Veichi, Jinko, SRNE…', '/brand/'], [LayoutGrid, 'All categories', 'Pumps, solar, batteries and more', '/product-category/']];
   return <div className="mega dealm"><ul>{tiles.map(([I, a, b, h]) => <li key={h}><a href={h}><span className="ibox big"><I size={23} strokeWidth={2} aria-hidden /></span><span><b>{a}</b><small>{b}</small></span></a></li>)}</ul>
-    {best && <div className="mega-p"><span className="tag">Biggest saving</span><a href={best.href} className="mega-pi"><span className="off">−{best.off}%</span><Img widths={[320]} src={img(best.images[0].src)} alt={best.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={best.href}>{best.name}</a><p><strong>{ksh(best.price)}</strong><del>{ksh(best.was)}</del></p><a className="btn amber wide" href="/deals/">See all deals <ChevronRight size={16} aria-hidden /></a></div>}</div>;
+    {best && <div className="mega-p"><span className="tag">Biggest saving</span><a href={best.href} className="mega-pi"><span className="off">−{best.off}%</span><Img card widths={[320]} src={img(best.images[0].src)} alt={best.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={best.href}>{best.name}</a><p><strong>{ksh(best.price)}</strong><del>{ksh(best.was)}</del></p><a className="btn amber wide" href="/deals/">See all deals <ChevronRight size={16} aria-hidden /></a></div>}</div>;
 }
 export default function Header() {
   const nav = stocked.filter((c) => c.nav !== false);

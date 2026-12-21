@@ -5,7 +5,8 @@ export const SITE = {
   name: 'Water Equation Solar',
   legal: 'Water Equation & Solar System Ltd',
   tagline: 'All About Your Flow.',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://waterequationsolar.com').replace(/\/$/, ''),
+  // The shop answers on www. Canonical tags, sitemaps and structured data must all use that address.
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.waterequationsolar.com').replace(/\/$/, '').replace('//waterequationsolar.com', '//www.waterequationsolar.com'),
   phone: C.phone, tel: '+' + C.phone.replace(/\D/g, ''), wa: C.whatsapp.replace(/\D/g, ''), email: C.email, address: C.address, hours: C.hours,
   facebook: C.facebook, tiktok: C.tiktok, youtube: C.youtube, map: C.map,
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.785878579932!2d36.83601607306225!3d-1.3034765356411446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f4f22b1f34617%3A0xdf59e44603842acc!2sWater%20Equation%20%26%20Solar%20System!5e0!3m2!1sen!2ske!4v1797856532006!5m2!1sen!2ske',
@@ -45,6 +46,6 @@ export function autoAlt(title: string, written = '', detail = ''): string {
 }
 
 export type W = 96 | 160 | 320 | 480 | 640 | 828 | 1200;
-/** WebP version of a stored image, made and cached by Vercel. Widths and quality must be listed under "images" in scripts/vercel-config.mjs. */
-export const webp = (src: string, w: W) => (/\.svg$/i.test(src) || process.env.NODE_ENV === 'development' ? src : `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=70`);
-export const srcset = (src: string, widths: W[]) => (/\.svg$/i.test(src) ? undefined : widths.map((w) => `${webp(src, w)} ${w}w`).join(', '));
+/** Marks a picture for scripts/images.mjs, which swaps the mark for a ready-made WebP file, or for the original if that cannot be made. `card` trims blank margins so the product fills a square card. */
+export const webp = (src: string, w: W, card = false) => (/\.svg$/i.test(src) || process.env.NODE_ENV === 'development' ? src : `/_pic?url=${encodeURIComponent(src)}&w=${w}${card ? '&c=1' : ''}`);
+export const srcset = (src: string, widths: W[], card = false) => (/\.svg$/i.test(src) ? undefined : widths.map((w) => `${webp(src, w, card)} ${w}w`).join(', '));

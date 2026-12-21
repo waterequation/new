@@ -3,7 +3,7 @@ import { day, h, icon, ksh, nice, pic, run, sb, st, thumb, today, waLink, when }
 import { ask, attempt, banner, btn, card, clean, csv, field, form, gallery, ibtn, imageField, list, mediaGrid, modal, pairs, quick, rich, slugify, toast } from './ui.js';
 
 const S = { user: null, role: null, cats: [], brands: [] };
-const SITE = 'https://waterequationsolar.com';
+const SITE = 'https://www.waterequationsolar.com';
 const app = document.getElementById('app'), store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 const go = (x) => { location.hash = x; };
 const TOPICS = [['solar-pumps', 'Solar Water Pumping'], ['water-pumps', 'Water Pumps'], ['boreholes', 'Boreholes'], ['solar-power', 'Solar Power'], ['solar-water-heating', 'Solar Water Heating'], ['tanks', 'Water Tanks & Towers'], ['irrigation', 'Irrigation & Farming'], ['water-treatment', 'Water Treatment']];

@@ -30,4 +30,4 @@ export const nice = (e) => {
 };
 const WP = /^https?:\/\/(?:www\.)?waterequationsolar\.com\/wp-content\/uploads\//i;
 export const pic = (src) => { if (!src || !WP.test(src)) return src || ''; let p = src.replace(WP, ''); try { p = decodeURIComponent(p); } catch {} return FILES + p.normalize('NFKD').replace(/[^A-Za-z0-9._/-]+/g, '-'); };
-export const thumb = (src, w = 160) => { const u = pic(src); return u.startsWith(FILES) ? `/_vercel/image?url=${encodeURIComponent(u)}&w=${w}&q=70` : u; };
+export const thumb = (src) => pic(src);

@@ -7,8 +7,8 @@ const walk = async (d) => { for (const e of await readdir(d, { withFileTypes: tr
 await walk(ROOT);
 const pages = new Map();
 for (const f of files) {
-  const url = ('/' + path.relative(ROOT, f).replace(/index\.html$/, ''));
-  const doc = parse(await readFile(f, 'utf8'), { blockTextElements: { script: true, style: false } });
+  const raw = await readFile(f, 'utf8'); if (raw.includes('http-equiv="refresh"')) continue; const url = ('/' + path.relative(ROOT, f).replace(/index\.html$/, ''));
+  const doc = parse(raw, { blockTextElements: { script: true, style: false } });
   const main = doc.querySelector('main'); const hrefs = (r) => r.querySelectorAll('a[href]').map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/')).map((h) => h.split(/[?#]/)[0]).filter(Boolean);
   const ld = doc.querySelectorAll('script[type="application/ld+json"]').map((s) => { try { return JSON.parse(s.rawText); } catch { return 'BAD'; } });
   pages.set(url, { title: doc.querySelector('title')?.text ?? '', desc: doc.querySelector('meta[name=description]')?.getAttribute('content') ?? '', canon: doc.querySelector('link[rel=canonical]')?.getAttribute('href') ?? '', noindex: /noindex/.test(doc.querySelector('meta[name=robots]')?.getAttribute('content') ?? ''), h1: doc.querySelectorAll('h1').length, all: hrefs(doc), main: hrefs(main ?? doc), prose: new Set(hrefs(doc.querySelector('.prose') ?? parse(''))), noAlt: (main ?? doc).querySelectorAll('img').filter((i) => i.getAttribute('alt') == null).length, bad: ld.includes('BAD'), empty: doc.querySelectorAll('a').filter((a) => !a.text.trim() && !a.getAttribute('aria-label') && !a.querySelector('img')).length });

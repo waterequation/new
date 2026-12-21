@@ -9,37 +9,21 @@
       }
     }
   ],
-  "images": {
-    "sizes": [
-      96,
-      160,
-      320,
-      480,
-      640,
-      828,
-      1200
-    ],
-    "qualities": [
-      70
-    ],
-    "formats": [
-      "image/webp"
-    ],
-    "minimumCacheTTL": 2678400,
-    "domains": [],
-    "remotePatterns": [
-      {
-        "protocol": "https",
-        "hostname": "filduybotjipdbrsvouj\\.supabase\\.co",
-        "pathname": "^/storage/v1/object/public/.*$"
-      }
-    ]
-  },
   "redirects": [
     {
       "source": "/((?!_vercel/)(?:[^/]+/)*[^/.]+)",
       "destination": "/$1/",
       "statusCode": 308
+    },
+    {
+      "source": "/product-category/dayliff/",
+      "destination": "/product/dayliff-sunverter-4kw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/dayliff/",
+      "destination": "/product/dayliff-sunverter-4kw/",
+      "statusCode": 301
     },
     {
       "source": "/borehole-drilling-in-kenya/",
@@ -1444,11 +1428,6 @@
     {
       "source": "/product-category/pedrollo/",
       "destination": "/brand/pedrollo/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product-category/dayliff/",
-      "destination": "/brand/dayliff/",
       "statusCode": 301
     },
     {

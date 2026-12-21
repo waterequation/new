@@ -19,7 +19,7 @@
 
   /* cart */
   let lines = [];
-  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) lines = v; } catch {} };
+  const read = () => { try { const v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(v)) lines = v.map((l) => { const m = /^\/_vercel\/image\?url=([^&]+)/.exec(l.image || ''); return m ? { ...l, image: decodeURIComponent(m[1]) } : l; }); } catch {} };
   const count = () => { const n = lines.reduce((s, l) => s + l.qty, 0); $$('[data-count]').forEach((b) => { b.textContent = n; b.hidden = !n; }); $$('[data-count-text]').forEach((b) => (b.textContent = n + (n === 1 ? ' item' : ' items'))); };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(lines)); } catch {} count(); };
   const put = (p, more = true) => { const l = lines.find((x) => x.slug === p.slug); if (!l) lines.push({ ...p, qty: 1 }); else if (more) l.qty++; save(); };
@@ -31,7 +31,7 @@
   const ex = $('[data-explore]'); const explore = (o) => { ex.classList.toggle('open', o); $('button', ex).setAttribute('aria-expanded', o); };
 
   /* pictures that wait */
-  const wake = (r) => $$('img[data-src]', r).forEach((i) => { i.sizes = i.dataset.sizes; i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; });
+  const wake = (r) => $$('img[data-src]', r).forEach((i) => { i.sizes = i.dataset.sizes; if (i.dataset.srcset) i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; });
 
   ex?.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && $('button', ex).setAttribute('aria-expanded', true));
   ex?.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && explore(false));
@@ -121,13 +121,12 @@
     };
     /* add-ons chosen by staff */
     const live = 'https://filduybotjipdbrsvouj.supabase.co/storage/v1/object/public/site-images/', pic = (u) => { u = u.replace(/^https?:\/\/(www\.)?waterequationsolar\.com\/wp-content\/uploads\//i, ''); try { u = decodeURIComponent(u); } catch {} return /^https:/.test(u) ? u : live + u.normalize('NFKD').replace(/[^A-Za-z0-9._/-]+/g, '-'); };
-    const small = (u) => '/_vercel/image?url=' + encodeURIComponent(u) + '&w=160&q=70';
     const drawOffers = async () => {
       const key = lines.map((l) => l.slug).sort().join(); if (!offers.length || !lines.length) return (ups.hidden = true);
       if (key !== fresh) { fresh = key; drawOffers.map = await db('products?select=id,slug,type:site_categories!products_type_slug_fkey(slug,parent_slug)&slug=in.(' + lines.map((l) => l.slug).join() + ')').catch(() => []); }
       const has = drawOffers.map || [], hit = offers.filter((o) => o.product && !lines.some((l) => l.slug === o.product.slug) && (o.rule === 'always' || (o.rule === 'product' ? has.some((p) => p.id === o.trigger_product_id) : has.some((p) => p.type && [p.type.slug, p.type.parent_slug].includes(o.category_slug))))).slice(0, 3);
       ups.hidden = !hit.length;
-      $('ul', ups).replaceChildren(...hit.map((o) => { const p = o.product, price = Math.round(((+p.price || 0) * (100 - o.discount)) / 100), image = p.images?.[0] ? small(pic(p.images[0].src)) : '/logo.webp';
+      $('ul', ups).replaceChildren(...hit.map((o) => { const p = o.product, price = Math.round(((+p.price || 0) * (100 - o.discount)) / 100), image = p.images?.[0] ? pic(p.images[0].src) : '/logo.webp';
         return el('li', {}, el('img', { src: image, alt: '', width: 64, height: 64 }), el('div', {}, el('strong', {}, p.name), el('small', {}, o.pitch), price ? ksh(price) + (o.discount ? ` (${o.discount}% off)` : '') : 'Price on request'), el('button', { type: 'button', className: 'btn amber', onclick: () => { lines.push({ slug: p.slug, name: p.name, price, image, qty: 1, upsell: o.id }); save(); draw(); } }, 'Add')); }));
     };
     { const u = me()?.user; if (u) { f.name.value = u.user_metadata?.name || ''; f.phone.value = u.user_metadata?.phone || ''; f.email.value = u.email || ''; } }
