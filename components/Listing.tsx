@@ -1,6 +1,6 @@
 import { Img } from './Img';
 import type { ReactNode } from 'react';
-import { PER_PAGE, pageCount, type Product } from '@/lib/catalog';
+import { PER_PAGE, type Product } from '@/lib/catalog';
 import { abs, img, ksh } from '@/lib/site';
 import { Crumbs, Grid, Ld, Pager, type Crumb } from './Ui';
 
@@ -11,6 +11,6 @@ export function Banner({ title, intro, crumbs, items }: { title: string; intro: 
 }
 export function Listing({ items, page, base, children }: { items: Product[]; page: number; base: string; children?: ReactNode }) {
   const from = (page - 1) * PER_PAGE, shown = items.slice(from, from + PER_PAGE);
-  return <>{children}<div className="show card"><p>Showing <b>{from + 1}-{from + shown.length}</b> of <b>{items.length}</b> products</p><a href="/deals/">See all deals →</a></div><Grid items={shown} eager={8} /><Pager base={base} page={page} pages={pageCount(items.length)} />
+  return <>{children}<div className="show card"><p>Showing <b>{from + 1}-{from + shown.length}</b> of <b>{items.length}</b> products</p><a href="/deals/">See all deals →</a></div><Grid items={shown} eager={8} /><Pager base={base} page={page} total={items.length} size={PER_PAGE} />
     <Ld data={{ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: shown.map((p, i) => ({ '@type': 'ListItem', position: from + i + 1, url: abs(p.href), name: p.name })) }} /></>;
 }

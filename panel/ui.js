@@ -1,4 +1,5 @@
 import { Bold, Code, Download, Heading2, Heading3, Heading4, Image as Img, Italic, Link, List, ListOrdered, Plus, Redo2, RefreshCw, Search, Table, Trash2, Underline, Undo2, Upload, X, ChevronLeft, ChevronRight } from 'lucide';
+import { pager, toTop } from './pager.js';
 import { FILES, h, icon, nice, run, sb, thumb } from './core.js';
 
 export const toast = (text, bad) => { let b = document.querySelector('.toasts'); if (!b) document.body.append((b = h('div', { class: 'toasts', role: 'status' }))); const t = h('div', { class: bad ? 'bad' : '' }, text); b.append(t); setTimeout(() => t.remove(), bad ? 7000 : 3500); };
@@ -52,10 +53,11 @@ export const uploader = (done, multiple) => { const i = h('input', { type: 'file
   const take = async (files) => { l.classList.add('busy'); for (const f of files) try { done(await upload(f)); } catch (e) { toast(nice(e), true); } l.classList.remove('busy'); i.value = ''; };
   i.onchange = () => take([...i.files]); l.ondragover = (e) => { e.preventDefault(); l.classList.add('over'); }; l.ondragleave = () => l.classList.remove('over'); l.ondrop = (e) => { e.preventDefault(); l.classList.remove('over'); take([...e.dataTransfer.files]); }; return l; };
 export function mediaGrid(onpick, tools) {
-  let page = 0, q = ''; const grid = h('div', { class: 'media' }), more = btn('Load more', () => load(), 'line');
-  const load = async (reset) => { if (reset) { page = 0; grid.replaceChildren(); } let s = sb.from('media').select('src,path,bytes').eq('status', 'done').order('updated_at', { ascending: false }).order('path').range(page * 60, page * 60 + 59); if (q) s = s.ilike('path', `%${q.replace(/[%_\\]/g, '')}%`); const { data } = await run(s); page++; more.hidden = data.length < 60;
-    if (!data.length && page === 1) grid.append(h('p', { class: 'none' }, 'No pictures found.')); grid.append(...data.map((m) => { const x = h('div', {}, h('button', { type: 'button', onclick: () => onpick(FILES + m.path) }, h('img', { src: thumb(FILES + m.path, 320), alt: m.path.split('/').pop(), loading: 'lazy' })), h('small', { title: m.path }, m.path.split('/').pop()), tools && h('label', { class: 'mt' }, h('input', { type: 'checkbox', 'aria-label': 'Select ' + m.path.split('/').pop(), onchange: (e) => { x.classList.toggle('on', e.target.checked); tools(m, e.target.checked, () => x.remove()); } }))); return x; })); };
-  const box = h('div', { class: 'mbox' }, searchBox('Search pictures by file name', (v) => { q = v; attempt(null, () => load(true)); }), uploader(() => load(true), true), grid, more); attempt(null, () => load()); return box;
+  let page = 1, q = ''; const SIZE = 48, grid = h('div', { class: 'media' }), foot = h('div');
+  const load = async (reset) => { if (reset) page = 1; let s = sb.from('media').select('src,path,bytes', { count: 'exact' }).eq('status', 'done').order('updated_at', { ascending: false }).order('path').range((page - 1) * SIZE, page * SIZE - 1); if (q) s = s.ilike('path', `%${q.replace(/[%_\\]/g, '')}%`); const { data, count } = await run(s);
+    grid.replaceChildren(...(data.length ? data.map((m) => { const name = m.path.split('/').pop(), on = !!tools?.has(m.path), x = h('div', { class: on ? 'on' : '' }, h('button', { type: 'button', onclick: () => onpick(FILES + m.path) }, h('img', { src: thumb(FILES + m.path, 320), alt: name, loading: 'lazy' })), h('small', { title: m.path }, name), tools && h('label', { class: 'mt' }, h('input', { type: 'checkbox', checked: on, 'aria-label': 'Select ' + name, onchange: (e) => { x.classList.toggle('on', e.target.checked); tools.pick(m, e.target.checked, () => x.remove()); } }))); return x; }) : [h('p', { class: 'none' }, 'No pictures found.')]));
+    foot.replaceChildren(...(count ? [pager({ page, size: SIZE, total: count, word: 'pictures', go: (n) => attempt(null, async () => { page = n; await load(); const m = box.closest('.mb'); m ? (m.scrollTop = 0) : toTop(box); }) })] : [])); };
+  const box = h('div', { class: 'mbox' }, searchBox('Search pictures by file name', (v) => { q = v; attempt(null, () => load(true)); }), uploader(() => load(true), true), grid, foot); attempt(null, () => load()); return box;
 }
 export const pickImage = () => new Promise((ok) => { let v = null; const u = field({ label: 'Or paste an image address', placeholder: 'https://' }); const d = modal('Choose a picture', h('div', {}, u, btn('Use this address', () => { const x = u.get(); if (/^https:\/\//.test(x)) { v = x; d.close(); } else toast('The address must start with https://', true); }, 'line sm'), mediaGrid((x) => { v = x; d.close(); }))); d.classList.add('wide'); d.addEventListener('close', () => ok(v)); });
 /** One picture with alt text. */
@@ -102,6 +104,7 @@ export function csv(name, rows) { const c = (v) => { let s = v == null ? '' : ty
 /** Long lists of ids go out in parts, so the request address never gets too long. */
 export const parts = async (ids, fn) => { const out = []; for (let i = 0; i < ids.length; i += 80) { const r = await fn(ids.slice(i, i + 80)); if (r?.data) out.push(...r.data); } return out; };
 const plural = (n, w = 'record') => `${n} ${n === 1 ? w : w.endsWith('y') ? w.slice(0, -1) + 'ies' : w + 's'}`;
+const rowsPer = () => { try { return +localStorage.getItem('we-rows') || null; } catch { return null; } };
 /** Change chosen fields on many records. Only ticked fields are saved. */
 export function bulkEdit(table, id, fields, ids, done) {
   const rows = fields.map((f) => { const x = field({ ...f, required: false }, f.type === 'check' ? false : ''), tick = h('input', { type: 'checkbox', 'aria-label': 'Change ' + f.label }), on = () => (tick.checked = true); x.addEventListener('input', on); x.addEventListener('change', on); return { f, x, tick, el: h('div', { class: 'be' }, tick, x) }; });
@@ -115,8 +118,8 @@ export function bulkEdit(table, id, fields, ids, done) {
  *     bulk:[[label, fn(ids, rows, reload)]], edit:[fields for bulk edit], guard(row) throws when a record must stay, after(row) after a delete}
  */
 export function list(o) {
-  let q = '', page = 0, total = 0, sort = o.sort?.[0], tab = o.tabs?.start ?? '', shown = [], last = null; const size = o.size ?? 25, pick = new Map(), F = {}, id = o.id ?? 'id', one = o.word ?? 'record';
-  const ticks = () => [...body.querySelectorAll('input.tk')], body = h('tbody'), info = h('span'), pages = h('div', { class: 'pg' }), bulk = h('div', { class: 'bulk', hidden: true }), tabs = h('div', { class: 'ltabs', role: 'group', 'aria-label': 'Show' });
+  let q = '', page = 0, total = 0, sort = o.sort?.[0], tab = o.tabs?.start ?? '', shown = [], last = null; let size = rowsPer() ?? o.size ?? 25; const pick = new Map(), F = {}, id = o.id ?? 'id', one = o.word ?? 'record';
+  const ticks = () => [...body.querySelectorAll('input.tk')], body = h('tbody'), foot = h('div', { class: 'tf' }), bulk = h('div', { class: 'bulk', hidden: true }), tabs = h('div', { class: 'ltabs', role: 'group', 'aria-label': 'Show' });
   const setPage = (on) => { shown.forEach((r) => (on ? pick.set(r[id], r) : pick.delete(r[id]))); marks(); };
   const all = h('input', { type: 'checkbox', 'aria-label': 'Select all on this page', onchange: () => setPage(all.checked) }), all2 = h('input', { type: 'checkbox', onchange: () => setPage(all2.checked) });
   const tabbed = (s, v) => (v ? s.eq(o.tabs.k, v) : s);
@@ -143,14 +146,13 @@ export function list(o) {
       // Shift and click ticks everything in between.
       c.onclick = (e) => { const from = e.shiftKey && last != null ? Math.min(last, i) : i, to = e.shiftKey && last != null ? Math.max(last, i) : i; for (let k = from; k <= to; k++) c.checked ? pick.set(rows[k][id], rows[k]) : pick.delete(rows[k][id]); last = i; marks(); };
       return h('tr', {}, h('td', { class: 'ck' }, c), o.cols.map((x) => h('td', { 'data-l': x.t }, x.v(r))), h('td', { class: 'ac' }, h('span', {}, o.actions?.(r, load), o.remove !== false && ibtn('Delete', Trash2, (b) => attempt(b, () => erase([r])), 'red')))); }) : [h('tr', {}, h('td', { colSpan: o.cols.length + 2, class: 'none' }, q ? 'Nothing matches that search.' : tab || Object.values(F).some(Boolean) ? 'Nothing here.' : o.empty ?? 'No records yet.'))]));
-    const n = Math.ceil(total / size); info.textContent = total ? `Showing ${page * size + 1}-${page * size + data.length} of ${total}` : ''; const go = (p) => () => { page = p; attempt(null, load); };
-    pages.replaceChildren(...(n > 1 ? [h('button', { type: 'button', disabled: !page, 'aria-label': 'Previous page', onclick: go(page - 1) }, '‹'), ...[...new Set([0, page - 1, page, page + 1, n - 1])].filter((p) => p >= 0 && p < n).map((p) => h('button', { type: 'button', 'aria-current': p === page ? 'page' : null, onclick: go(p) }, p + 1)), h('button', { type: 'button', disabled: page >= n - 1, 'aria-label': 'Next page', onclick: go(page + 1) }, '›')] : [])); marks(); drawTabs().catch(() => {});
+    foot.replaceChildren(...(total ? [pager({ page: page + 1, size, total, word: total === 1 ? one : plural(2, one).slice(2), go: (p) => attempt(null, async () => { page = p - 1; await load(); toTop(el); }), resize: (n) => { size = n; page = 0; try { localStorage.setItem('we-rows', n); } catch {} attempt(null, load); } })] : [])); marks(); drawTabs().catch(() => {});
   };
   const re = () => { page = 0; pick.clear(); attempt(null, load); };
   const sel = (label, opts, on) => h('select', { 'aria-label': label, onchange: (e) => on(e.target.value) }, opts.map(([v, t]) => h('option', { value: v }, t)));
   const el = h('section', { class: 'card tbl' }, h('div', { class: 'th' }, h('h2', {}, o.title), h('div', { class: 'row' }, ibtn('Refresh', RefreshCw, (b) => attempt(b, load)), btn('Export', (b) => attempt(b, async () => { const { data } = await run(query(o.exportCols ?? '*').limit(1000)); data.length ? csv(o.table, data) : toast('Nothing to export', true); }), 'line', Download), o.create && (typeof o.create[1] === 'string' ? h('a', { class: 'b', href: o.create[1] }, icon(Plus, 17), o.create[0]) : btn(o.create[0], () => o.create[1](load), '', Plus)))),
     o.tabs && tabs, h('div', { class: 'fl' }, o.search && searchBox('Search…', (v) => { q = v; re(); }), h('div', { class: 'row' }, (o.filters ?? []).map((f) => sel(f.label, [['', f.label], ...f.options.map((x) => (Array.isArray(x) ? x : [x, x]))], (v) => { F[f.label] = v; re(); })), o.sort?.length > 1 && sel('Sort', o.sort.map((s, i) => [i, s[0]]), (v) => { sort = o.sort[v]; re(); }))), h('label', { class: 'pickall' }, all2, 'Select all on this page'), bulk,
-    h('div', { class: 'sc' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { class: 'ck' }, all), o.cols.map((c) => h('th', {}, c.t)), h('th', { class: 'ac' }, 'Action'))), body)), h('div', { class: 'tf' }, info, pages));
+    h('div', { class: 'sc' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', { class: 'ck' }, all), o.cols.map((c) => h('th', {}, c.t)), h('th', { class: 'ac' }, 'Action'))), body)), foot);
   el.reload = load; attempt(null, load); return el;
 }
 /** Create or edit a simple record in a pop-up. */

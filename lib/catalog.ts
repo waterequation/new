@@ -72,5 +72,8 @@ export const docBySlug = new Map(docs.map((d) => [d.slug, d]));
 export const posts = docs.filter((d) => d.type === 'post').sort((a, b) => b.date.localeCompare(a.date));
 export const counties = (key: string) => docs.filter((d) => d.service?.[0] === key && d.service[1] !== 'kenya').map((d) => ({ href: `/${d.slug}/`, county: d.service![1].replace(/^./, (c) => c.toUpperCase()) })).sort((a, b) => a.county.localeCompare(b.county));
 export const PER_PAGE = 24;
-export const pageCount = (n: number) => Math.max(1, Math.ceil(n / PER_PAGE));
+export const POSTS_PER_PAGE = 12;
+export const pageCount = (n: number, size = PER_PAGE) => Math.max(1, Math.ceil(n / size));
+/** Addresses for page 2 and up. A static build refuses an empty list, so a short one gets a page 1 that scripts/host.mjs turns into a redirect. */
+export const laterPages = <T extends object>(lists: [T, number][], size = PER_PAGE): (T & { n: string })[] => { const l = lists.flatMap(([x, total]) => Array.from({ length: pageCount(total, size) - 1 }, (_, i) => ({ ...x, n: String(i + 2) }))); return l.length ? l : [{ ...lists[0][0], n: '1' }]; };
 export const metaFor = (s: string) => cut(s);

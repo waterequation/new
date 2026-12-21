@@ -1,11 +1,17 @@
 // Writes out/serve.json, which gives the live host (HostAfrica HCode, running `serve out`) its 301 redirects and headers.
 // Every old address also gets a small page that moves the visitor on, for any host that does not read serve.json.
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { config as v } from './redirects.mjs';
 const site = JSON.parse(await readFile('data/settings.json', 'utf8')).redirects;
 const list = v.redirects.filter((r) => r.statusCode === 301).map((r) => [r.source.replace(/(.)\/$/, '$1'), r.destination]);
 for (const [a, b] of site) if (!list.some(([s]) => s === a.replace(/(.)\/$/, '$1'))) list.unshift([a.replace(/(.)\/$/, '$1'), b]);
+// Lists grow and shrink. A page number that no longer exists goes back to the start of its list, and page 1 is the list itself.
+const all = (await readdir('out', { recursive: true, withFileTypes: true })).filter((e) => e.isDirectory() && e.name === 'page').map((e) => path.join(e.parentPath, e.name));
+for (const d of new Set([...all, 'out/news/page', 'out/deals/page', 'out/shop/page'])) {
+  await rm(path.join(d, '1'), { recursive: true, force: true }); const base = '/' + path.relative('out', path.dirname(d)).split(path.sep).join('/'), have = new Set(await readdir(d).catch(() => [])), last = Math.max(1, ...[...have].map(Number).filter(Boolean));
+  for (let n = 1; n <= Math.max(last + 5, base === '/news' ? 30 : 0); n++) if (!have.has(String(n))) list.push([`${base}/page/${n}`, base + '/']);
+}
 // Straight to the final page, even when that page was merged later.
 const goes = new Map(list.map(([a, b]) => [a, b])); for (const r of list) for (let i = 0; i < 5; i++) { const n = goes.get(r[1].replace(/(.)\/$/, '$1')); if (!n || n === r[1]) break; r[1] = n; }
 const plain = (s) => !/[:(*]/.test(s);
