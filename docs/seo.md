@@ -35,7 +35,7 @@ New articles and products are linked on the next build. To add a phrase, edit `s
 
 | Issue (21 Dec 2026) | Pages | Change |
 | --- | --- | --- |
-| Blocked by robots.txt | 517 | `?add-to-cart=` and similar URLs now redirect to the clean page. robots.txt no longer blocks them, so Google can see the redirect. |
+| Blocked by robots.txt | 517 | The new site never creates `?add-to-cart=` links. Old ones open the clean page, whose canonical tag points to the address without the parameter, and robots.txt no longer hides that from Google. |
 | Excluded by noindex | 161 | Tag, author and old category archives redirect. Only cart, search and empty categories are noindex. |
 | Not found (404) | 105 | Every dead internal link found in the content is redirected. The rest need the URL list from Search Console. |
 | Crawled, not indexed | 103 | Duplicates merged, one category per product, more links to weak pages. |

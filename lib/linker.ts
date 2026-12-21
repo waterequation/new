@@ -17,7 +17,7 @@ import { parse, HTMLElement, TextNode, type Node } from 'node-html-parser';
 import redirects from '@/data/redirects.json';
 import { ALL_CATS, TOPICS, SERVICES } from './taxonomy';
 import { docs, products, brands, inCat, missingImages, type Doc, type Product } from './catalog';
-import { autoAlt, img, plain } from './site';
+import { autoAlt, img, plain, srcset, webp } from './site';
 
 type Target = { href: string; topic: string; rank: number };
 const NEAR: Record<string, string[]> = {
@@ -116,8 +116,9 @@ export function linkHtml(html: string, self: string, topic: string, words: numbe
     if (i.tagName !== 'IMG') { under = plain(i.innerHTML).slice(0, 80); continue; }
     const src = img(i.getAttribute('src') ?? '');
     if (missingImages.has(src.split('/site-images/')[1] ?? '')) { i.remove(); continue; }
-    i.setAttribute('src', src); i.setAttribute('loading', 'lazy'); i.setAttribute('decoding', 'async');
-    i.removeAttribute('srcset'); i.removeAttribute('class');
+    i.setAttribute('src', webp(src, 828).replace(/&/g, '&amp;'));
+    if (!/\.svg$/i.test(src)) { i.setAttribute('srcset', srcset(src, [480, 828])!.replace(/&/g, '&amp;')); i.setAttribute('sizes', `(max-width: 900px) 92vw, ${Math.min(Number(i.getAttribute('width')) || 830, 830)}px`); } i.setAttribute('loading', 'lazy'); i.setAttribute('decoding', 'async');
+    i.removeAttribute('class');
     let a = autoAlt(title, i.getAttribute('alt') ?? '', under);
     if (usedAlt.has(a)) a = autoAlt(title, '', under);
     for (let n = 2, b = a; usedAlt.has(a); n++) a = `${b}, photo ${n}`;

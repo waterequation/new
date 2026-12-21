@@ -1,0 +1,761 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "out"
+      }
+    }
+  ],
+  "images": {
+    "sizes": [
+      96,
+      160,
+      320,
+      480,
+      640,
+      828,
+      1200
+    ],
+    "qualities": [
+      70
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "domains": [],
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "filduybotjipdbrsvouj\\.supabase\\.co",
+        "pathname": "^/storage/v1/object/public/.*$"
+      }
+    ]
+  },
+  "redirects": [
+    {
+      "source": "/((?!_vercel/)(?:[^/]+/)*[^/.]+)",
+      "destination": "/$1/",
+      "statusCode": 308
+    },
+    {
+      "source": "/water-pumps-in-kenya-2/",
+      "destination": "/water-pumps-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/price-solar-panel-in-kenya/",
+      "destination": "/price-of-solar-panel-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-treatment-installation-kenya/",
+      "destination": "/solar-panels-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/550w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/550w-monocrystalline-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/500w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/500w-solar-panel-monocrystalline/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-grundfos-in-tanzania/",
+      "destination": "/product/grundfos-water-pumps-in-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-pumps-grundfos-in-kenya/",
+      "destination": "/product/grundfos-submersible-pumps-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-grundfos-pumps-in-kenya/",
+      "destination": "/product/grundfos-submersible-pumps-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/5-5kw-grundfos-motor-in-kenya/",
+      "destination": "/product/grundfos-5-5kw-motor-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/5-5kw-motor-grundfos-in-kenya/",
+      "destination": "/product/grundfos-5-5kw-motor-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-kenya/",
+      "destination": "/news/topic/boreholes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-nairobi/",
+      "destination": "/borehole-pumps-installation-in-nairobi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-kiambu/",
+      "destination": "/borehole-pumps-installation-in-kiambu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-narok/",
+      "destination": "/borehole-pumps-installation-in-narok/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-laikipia/",
+      "destination": "/borehole-pumps-installation-in-laikipia/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-kirinyaga/",
+      "destination": "/borehole-pump-installation-in-kirinyaga/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-meru/",
+      "destination": "/borehole-pumps-installation-in-meru/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-machakos/",
+      "destination": "/borehole-pumps-installation-in-machakos/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-kajiado/",
+      "destination": "/borehole-pumps-installation-in-kajiado/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-drilling-in-embu/",
+      "destination": "/borehole-pumps-installation-in-embu/",
+      "statusCode": 301
+    },
+    {
+      "source": "/fabricated-steel-water-tank-installation-in-nairobi/",
+      "destination": "/fabricated-steel-water-tank-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/steel-tank-installation-fabrication/",
+      "destination": "/fabricated-steel-water-tank-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-is-the-best-solar-powered-water-pump-in-kenya-and-prices/",
+      "destination": "/what-is-the-best-solar-powered-water-pump-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-panels-kenya/",
+      "destination": "/solar-panels-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-heating-systems/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/cart/",
+      "statusCode": 301
+    },
+    {
+      "source": "/my-account/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/payment/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/orders-tracking/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-sitemap.xml",
+      "destination": "/sitemaps/products.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/post-sitemap.xml",
+      "destination": "/sitemaps/guides.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/page-sitemap.xml",
+      "destination": "/sitemaps/services.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/product_cat-sitemap.xml",
+      "destination": "/sitemaps/categories.xml",
+      "statusCode": 301
+    },
+    {
+      "source": "/llm.txt",
+      "destination": "/llms.txt",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-2/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/feed/",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-admin/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/solar/",
+      "destination": "/news/topic/solar-power/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/solar-panels/",
+      "destination": "/news/topic/solar-power/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/solar-pumps/",
+      "destination": "/news/topic/solar-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/borehole-pumps/",
+      "destination": "/news/topic/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/empower-pumps/",
+      "destination": "/news/topic/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/pumps/",
+      "destination": "/news/topic/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/borehole/",
+      "destination": "/news/topic/boreholes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/borehole-drilling-in-kenya/",
+      "destination": "/news/topic/boreholes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/fabricated-steel-water-tank/",
+      "destination": "/news/topic/tanks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/mesh-tanks/",
+      "destination": "/news/topic/tanks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/steel-tank/",
+      "destination": "/news/topic/tanks/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/water-pans/",
+      "destination": "/news/topic/irrigation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/irrigation-equipment/",
+      "destination": "/news/topic/irrigation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/irrigation-equipment-installation/",
+      "destination": "/news/topic/irrigation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/pump/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/water-pump/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/uncategorized/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/water-equation/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/cables/",
+      "destination": "/product-category/cable-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/cable-trays/",
+      "destination": "/product-category/cable-management/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/srne-lithium-battery/",
+      "destination": "/product-category/lithium-batteries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/srne-battery/",
+      "destination": "/product-category/lithium-batteries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-tag/borehole-pumps/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-tag/borehole-pipes/",
+      "destination": "/product-category/borehole-pipes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-tag/pvc-borehole-pipes/",
+      "destination": "/product-category/borehole-pipes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/solar-panel/",
+      "destination": "/product-category/solar-panels/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/dc-pumps/",
+      "destination": "/product-category/solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/trunsan-pump/",
+      "destination": "/product-category/solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/submersible-cable/",
+      "destination": "/product-category/submersible-cable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/xbat/",
+      "destination": "/product-category/lithium-batteries/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/water-equation/",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/grundfos-pump/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/grundfos-pumps/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/grundfos/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/grundfos-pumps/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/grundfos/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/empower-pumps/",
+      "destination": "/brand/empower-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/empower/",
+      "destination": "/brand/empower-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/empower/",
+      "destination": "/brand/empower-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/genvik-pumps/",
+      "destination": "/brand/genvik-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/franklin-pumps/",
+      "destination": "/brand/franklin-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/franklin/",
+      "destination": "/brand/franklin-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/franklin/",
+      "destination": "/brand/franklin-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/cri-pumps/",
+      "destination": "/brand/cri-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/cri/",
+      "destination": "/brand/cri-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/cri/",
+      "destination": "/brand/cri-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/rg-pumps/",
+      "destination": "/brand/rg-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/rg/",
+      "destination": "/brand/rg-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/rg-water-pumps/",
+      "destination": "/brand/rg-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/rg/",
+      "destination": "/brand/rg-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/rg-water-pumps/",
+      "destination": "/brand/rg-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/varuna-pumps/",
+      "destination": "/brand/varuna-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/pedrollo/",
+      "destination": "/brand/pedrollo/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/dayliff/",
+      "destination": "/brand/dayliff/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/veichi/",
+      "destination": "/brand/veichi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/hober/",
+      "destination": "/brand/hober/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/hober-inverter/",
+      "destination": "/brand/hober/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/hober-inverter/",
+      "destination": "/brand/hober/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/srne/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/srne-inverter/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/srne-inverters/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/srne-battery/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/srne-inverter/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/srne-inverters/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/srne-lithium-battery/",
+      "destination": "/brand/srne/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/jinko-solar/",
+      "destination": "/brand/jinko-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/ja-solar/",
+      "destination": "/brand/ja-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/ja-mono/",
+      "destination": "/brand/ja-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/ja-mono/",
+      "destination": "/brand/ja-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/longi-solar/",
+      "destination": "/brand/longi-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/canadian-solar/",
+      "destination": "/brand/canadian-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/phoenix-solar/",
+      "destination": "/brand/phoenix-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/phoenix-solar-heater/",
+      "destination": "/brand/phoenix-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/phoenix-solar-heater/",
+      "destination": "/brand/phoenix-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/renepv-solar/",
+      "destination": "/brand/renepv-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/hanti/",
+      "destination": "/brand/hanti/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/hanti-solar/",
+      "destination": "/brand/hanti/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/hanti-solar/",
+      "destination": "/brand/hanti/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/seven-ss/",
+      "destination": "/brand/seven-ss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/seven-ss-stars/",
+      "destination": "/brand/seven-ss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/brand/seven-ss-stars/",
+      "destination": "/brand/seven-ss/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/solarmax/",
+      "destination": "/brand/solarmax/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/:d(\\d{2})/:slug/",
+      "destination": "/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})/(.*)",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:y(\\d{4})/:m(\\d{2})",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/author/(.*)",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/category/(.*)",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tag/(.*)",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-tag/(.*)",
+      "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/news/page/(.*)",
+      "destination": "/news/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:slug/feed/",
+      "destination": "/:slug/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wp-content/uploads/(.*)",
+      "destination": "https://filduybotjipdbrsvouj.supabase.co/storage/v1/object/public/site-images/$1",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  ]
+}

@@ -2,12 +2,12 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parse } from 'node-html-parser';
-const ROOT = '.next/server/app'; const files = [];
-const walk = async (d) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walk(p); else if (e.name.endsWith('.html') && !e.name.startsWith('_')) files.push(p); } };
+const ROOT = 'out'; const files = [];
+const walk = async (d) => { for (const e of await readdir(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) await walk(p); else if (e.name.endsWith('.html') && !e.name.startsWith('_') && !p.includes('404')) files.push(p); } };
 await walk(ROOT);
 const pages = new Map();
 for (const f of files) {
-  const url = ('/' + path.relative(ROOT, f).replace(/\.html$/, '') + '/').replace('/index/', '/');
+  const url = ('/' + path.relative(ROOT, f).replace(/index\.html$/, ''));
   const doc = parse(await readFile(f, 'utf8'), { blockTextElements: { script: true, style: false } });
   const main = doc.querySelector('main'); const hrefs = (r) => r.querySelectorAll('a[href]').map((a) => a.getAttribute('href')).filter((h) => h.startsWith('/')).map((h) => h.split(/[?#]/)[0]).filter(Boolean);
   const ld = doc.querySelectorAll('script[type="application/ld+json"]').map((s) => { try { return JSON.parse(s.rawText); } catch { return 'BAD'; } });
@@ -22,5 +22,5 @@ const r = {
   avgLinksInText: +(prose.reduce((a, b) => a + b, 0) / prose.length).toFixed(1), noTextLinks: idx.filter(([u, p]) => p.prose.size === 0 && /^\/(product\/|[^/]+\/$)/.test(u) && pages.get(u).main.length < 60).length,
   duplicateTitles: dup('title'), duplicateDescriptions: dup('desc'), h1Problems: [...pages].filter(([, p]) => p.h1 !== 1).map((x) => x[0]), missingCanonical: idx.filter(([, p]) => !p.canon).map((x) => x[0]), longTitles: idx.filter(([, p]) => p.title.length > 75).length, noDescription: idx.filter(([, p]) => !p.desc).map((x) => x[0]), imagesWithoutAlt: [...pages].reduce((s, [, p]) => s + p.noAlt, 0), badStructuredData: [...pages].filter(([, p]) => p.bad).map((x) => x[0]), emptyLinks: [...pages].filter(([, p]) => p.empty).length,
 };
-await writeFile('.next/audit.json', JSON.stringify(r, null, 1)); console.log(JSON.stringify(r, null, 1));
+await writeFile('audit.json', JSON.stringify(r, null, 1)); console.log(JSON.stringify(r, null, 1));
 if (broken.size || r.orphans.length || r.badStructuredData.length) process.exitCode = 1;

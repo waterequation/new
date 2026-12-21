@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { Img } from '@/components/Img';
 import { ClipboardCheck, Phone, RotateCcw, ShieldCheck, Wrench } from 'lucide-react';
 import { productBySlug, products } from '@/lib/catalog';
 import { linkedProducts, relatedDocs, relatedProducts } from '@/lib/linker';
@@ -20,7 +20,7 @@ export default async function Page({ params }: P) {
   const p = productBySlug.get((await params).slug)!; const L = linkedProducts.get(p.slug)!; const cat = `/product-category/${p.type.slug}/`;
   const crumbs: [string, string][] = [['Shop', '/shop/'], ...(p.type.parent ? [[p.type.parent.name, `/product-category/${p.type.parent.slug}/`] as [string, string]] : []), [p.type.name, cat], [p.name, p.href]];
   return <div className="wrap"><Crumbs items={crumbs} />
-    <article className="card pdp"><div>{p.off > 0 && <span className="off">−{p.off}%</span>}<Gallery main={p.images.map((i, k) => <Image key={i.src} src={img(i.src)} alt={i.alt} width={720} height={720} sizes="(max-width:900px) 92vw, 600px" priority={k === 0} />)} thumbs={p.images.map((i) => <Image key={i.src} src={img(i.src)} alt={i.alt} width={76} height={76} sizes="76px" />)} /></div>
+    <article className="card pdp"><div>{p.off > 0 && <span className="off">−{p.off}%</span>}<Gallery main={p.images.map((i, k) => <Img key={i.src} widths={[480, 828]} src={img(i.src)} alt={i.alt} width={720} height={720} sizes="(max-width:900px) 92vw, 600px" priority={k === 0} />)} thumbs={p.images.map((i) => <Img key={i.src} widths={[96, 160]} src={img(i.src)} alt={i.alt} width={76} height={76} sizes="76px" />)} /></div>
       <div className="pdp-b"><h1>{p.name}</h1>{p.brand && <p className="by">Brand: <a href={`/brand/${p.brand.slug}/`}>{p.brand.name}</a></p>}<Price p={p} /><p className={p.inStock ? 'stock' : 'stock no'}>{p.inStock ? 'In stock' : 'Out of stock'}</p><p className="lead">{p.short}</p>
         <ul className="ticks">{(p.specs.length ? p.specs.map(([a, b]) => <li key={a}><ShieldCheck size={17} aria-hidden /><span><b>{a}:</b> {b}</span></li>) : p.bullets.map((b) => <li key={b}><ShieldCheck size={17} aria-hidden /><span>{b}</span></li>))}</ul>
         <div className="two"><BuyNow item={line(p)} label={p.price ? 'Buy now' : 'Get a price'} /><AddButton item={line(p)} label="Add to cart" /></div>

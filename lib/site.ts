@@ -48,3 +48,8 @@ export function autoAlt(title: string, written = '', detail = ''): string {
   if (!useless) return w.replace(/\s+/g, ' ');
   return detail && !title.toLowerCase().includes(detail.toLowerCase()) ? `${title}: ${detail}` : title;
 }
+
+export type W = 96 | 160 | 320 | 480 | 640 | 828 | 1200;
+/** WebP version of a stored image, made and cached by Vercel. Widths and quality must be listed under "images" in scripts/vercel-config.mjs. */
+export const webp = (src: string, w: W) => (/\.svg$/i.test(src) || process.env.NODE_ENV === 'development' ? src : `/_vercel/image?url=${encodeURIComponent(src)}&w=${w}&q=70`);
+export const srcset = (src: string, widths: W[]) => (/\.svg$/i.test(src) ? undefined : widths.map((w) => `${webp(src, w)} ${w}w`).join(', '));
