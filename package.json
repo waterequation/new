@@ -8,7 +8,7 @@
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "dev": "next dev",
-    "build": "node scripts/sync.mjs --soft && next build && node scripts/optimize.mjs && node scripts/panel.mjs",
+    "build": "node scripts/sync.mjs --soft && next build && node scripts/optimize.mjs && node scripts/images.mjs && node scripts/panel.mjs",
     "start": "node scripts/serve.mjs",
     "audit": "node scripts/audit.mjs",
     "redirects": "node scripts/vercel-config.mjs"
@@ -20,7 +20,8 @@
     "next": "^16.5.3",
     "node-html-parser": "^9.0.22",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

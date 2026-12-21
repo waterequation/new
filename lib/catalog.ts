@@ -9,12 +9,12 @@ const read = <T,>(f: string): T => JSON.parse(fs.readFileSync(path.join(process.
 /** Images already gone (404) from the old server when they were copied. */
 export const missingImages = new Set<string>(missing);
 const lost = (src: string) => missingImages.has(img(src).split('/site-images/')[1] ?? '');
-const gone = new Set(Object.keys({ ...redirects.duplicates, ...redirects.notFound, ...redirects.wordpress }));
+const gone = new Set(Object.keys({ ...redirects.duplicates, ...redirects.notFound, ...redirects.wordpress, ...redirects.merged, ...redirects.renamed }));
 
 type Raw = { id: number; slug: string; name: string; sku: string; price: number | null; regular_price: number | null; in_stock: boolean; short_description: string; description: string; brands: { name: string }[]; images: { src: string; alt: string; own?: boolean }[] } & Partial<{ type_slug: string | null; brand_slug: string | null; label: string | null; featured: boolean; bestseller: boolean; new_arrival: boolean; specs: [string, string][]; features: string; benefits: string; applications: string; warranty: string; delivery_info: string; manual_url: string | null; datasheet_url: string | null; video_url: string | null; model: string | null; mpn: string | null; gtin: string | null; related: string[]; family: string | null; variant_label: string | null; seo_title: string | null; seo_description: string | null; noindex: boolean; created_at: string }>;
 export type Product = {
   id: number; slug: string; name: string; price: number; was: number; off: number; inStock: boolean; sku: string;
-  short: string; html: string; text: string; bullets: string[]; specs: [string, string][];
+  short: string; html: string; text: string; bullets: string[]; specs: [string, string][]; ownSpecs: boolean;
   type: Cat & { parent?: Cat }; dept: Cat; brand?: (typeof BRANDS)[number]; images: { src: string; alt: string }[]; href: string;
   label: string; featured: boolean; bestseller: boolean; isNew: boolean; created: string; more: [string, string[]][]; warranty: string; delivery: string; files: [string, string][]; video: string; model: string; mpn: string; gtin: string; related: string[]; family: string; variant: string; seoTitle: string; seoText: string; noindex: boolean;
 };
@@ -34,9 +34,9 @@ function toProduct(r: Raw): Product {
   const photos = (r.images ?? []).filter((i) => !lost(i.src)).map((i, k) => ({ src: i.src, alt: i.own && i.alt ? i.alt : k ? `${name}, photo ${k + 1}` : name }));
   return {
     id: r.id, slug: r.slug, name, price, was: reg > price ? reg : 0, off: reg > price && price ? Math.round((1 - price / reg) * 100) : 0, inStock: r.in_stock, sku: r.sku,
-    short: plain(first), html: r.description, text: plain(r.description), bullets, specs, type, dept: type.parent ?? type,
+    short: plain(first), html: r.description, text: plain([r.short_description, r.benefits ?? '', own.map((x) => x.join(' ')).join(', '), r.description].join(' ')), bullets: items(r.benefits).length ? items(r.benefits) : bullets, specs, ownSpecs: own.length > 0, type, dept: type.parent ?? type,
     brand: named ?? (listed.length === 1 ? listed[0] : undefined), images: photos.length ? photos : [{ src: '/og.jpg', alt: name }], href: `/product/${r.slug}/`,
-    label: r.label ?? '', featured: !!r.featured, bestseller: !!r.bestseller, isNew: !!r.new_arrival, created: r.created_at ?? '', more: ([['Features', items(r.features)], ['Benefits', items(r.benefits)], ['Where it is used', items(r.applications)]] as [string, string[]][]).filter((x) => x[1].length),
+    label: r.label ?? '', featured: !!r.featured, bestseller: !!r.bestseller, isNew: !!r.new_arrival, created: r.created_at ?? '', more: ([['Features', items(r.features)], ['Where it is used', items(r.applications)]] as [string, string[]][]).filter((x) => x[1].length),
     warranty: r.warranty ?? '', delivery: r.delivery_info ?? '', files: ([['Manual', safe(r.manual_url)], ['Datasheet', safe(r.datasheet_url)]] as [string, string][]).filter((x) => x[1]), video: safe(r.video_url), model: r.model ?? '', mpn: r.mpn ?? '', gtin: r.gtin ?? '', related: r.related ?? [], family: r.family ?? '', variant: r.variant_label ?? '', seoTitle: r.seo_title ?? '', seoText: r.seo_description ?? '', noindex: !!r.noindex,
   };
 }

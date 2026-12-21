@@ -42,56 +42,6 @@
       "statusCode": 308
     },
     {
-      "source": "/water-pumps-in-kenya-2/",
-      "destination": "/water-pumps-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/price-solar-panel-in-kenya/",
-      "destination": "/price-of-solar-panel-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/water-treatment-installation-kenya/",
-      "destination": "/solar-panels-installation-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/550w-solar-panels-monocrystalline-in-kenya/",
-      "destination": "/product/550w-monocrystalline-solar-panel/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/500w-solar-panels-monocrystalline-in-kenya/",
-      "destination": "/product/500w-solar-panel-monocrystalline/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/water-pumps-grundfos-in-tanzania/",
-      "destination": "/product/grundfos-water-pumps-in-tanzania/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/submersible-pumps-grundfos-in-kenya/",
-      "destination": "/product/grundfos-submersible-pumps-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/submersible-grundfos-pumps-in-kenya/",
-      "destination": "/product/grundfos-submersible-pumps-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/5-5kw-grundfos-motor-in-kenya/",
-      "destination": "/product/grundfos-5-5kw-motor-in-kenya/",
-      "statusCode": 301
-    },
-    {
-      "source": "/product/5-5kw-motor-grundfos-in-kenya/",
-      "destination": "/product/grundfos-5-5kw-motor-in-kenya/",
-      "statusCode": 301
-    },
-    {
       "source": "/borehole-drilling-in-kenya/",
       "destination": "/news/topic/boreholes/",
       "statusCode": 301
@@ -153,12 +103,12 @@
     },
     {
       "source": "/what-is-the-best-solar-powered-water-pump-in-kenya-and-prices/",
-      "destination": "/what-is-the-best-solar-powered-water-pump-in-kenya/",
+      "destination": "/best-solar-water-pump-brands-in-kenya/",
       "statusCode": 301
     },
     {
       "source": "/solar-panels-kenya/",
-      "destination": "/solar-panels-in-kenya/",
+      "destination": "/product-category/solar-panels/",
       "statusCode": 301
     },
     {
@@ -173,7 +123,7 @@
     },
     {
       "source": "/my-account/",
-      "destination": "/contact/",
+      "destination": "/account/",
       "statusCode": 301
     },
     {
@@ -183,7 +133,7 @@
     },
     {
       "source": "/orders-tracking/",
-      "destination": "/contact/",
+      "destination": "/account/",
       "statusCode": 301
     },
     {
@@ -404,6 +354,986 @@
     {
       "source": "/brand/water-equation/",
       "destination": "/shop/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product-category/solar-panel-ranges/",
+      "destination": "/product-category/solar-panels/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-heater-prices/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/genvik-pumps-in-kenya/",
+      "destination": "/product/genvik-1-5hp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-pumps-in-nairobi/",
+      "destination": "/product/empower-4-inch-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/varuna-pump-prices-in-nairobi/",
+      "destination": "/product/varuna-v4-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jinko-solar-panels-prices/",
+      "destination": "/brand/jinko-solar/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-heaters/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-pumps-in-nairobi/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-pumps-in-kenya/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-pumps/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-pumps-for-boreholes/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/genvik-pumps-in-nairobi/",
+      "destination": "/product/genvik-1-5hp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-heating/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-motors-in-nairobi/",
+      "destination": "/product/4-inch-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-300l-in-nairobi/",
+      "destination": "/product/300l-solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/550w-monocrystalline-solar-panel/",
+      "destination": "/product/ja-solar-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-pumps-001/",
+      "destination": "/product/empower-4-inch-borehole-pump-range/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-pumps-002/",
+      "destination": "/product/empower-4-inch-borehole-pump-range/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-heater-system/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels/",
+      "destination": "/product-category/solar-panels/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-585w-bifacial-2/",
+      "destination": "/product/ja-solar-585w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-750w-bifacial/",
+      "destination": "/product/750w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/best-solar-panels-in-nairobi/",
+      "destination": "/product/420w-solar-panel-monocrystalline/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/550w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/ja-solar-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/500w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/500w-solar-panel-monocrystalline/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/580w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/jinko-580w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-pumps-water-in-kenya/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pumps-in-kenya/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pumps-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-water-pumps-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-grundfos-in-tanzania/",
+      "destination": "/product/grundfos-scala2-booster-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-pumps-in-dodoma/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-pumps-in-dar-es-salaam/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pump-motor-in-tanzania/",
+      "destination": "/product/grundfos-5-5kw-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-solar-in-tanzania/",
+      "destination": "/product/slim-submersible-solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pump-machine-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-pumps-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-pumps-in-dodoma/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-pumps-grundfos-in-kenya/",
+      "destination": "/product/grundfos-sp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-grundfos-pumps-in-kenya/",
+      "destination": "/product/grundfos-sp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-grundfos-pumps-in-somalia/",
+      "destination": "/product/grundfos-sp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/5-5kw-grundfos-motor-in-kenya/",
+      "destination": "/product/grundfos-5-5kw-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/5-5kw-motor-grundfos-in-kenya/",
+      "destination": "/product/grundfos-5-5kw-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-submersible-pumps-in-nairobi/",
+      "destination": "/product/empower-4-inch-borehole-pump-range/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/veichi-solar-pump-inverters/",
+      "destination": "/product/veichi-7-5kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/veichi-solar-inverters/",
+      "destination": "/brand/veichi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ja-mono-solar-panels-in-kenya/",
+      "destination": "/product/ja-solar-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/longi-solar-panels-in-kenya/",
+      "destination": "/product/longi-hi-mo-5-560w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jinko-solar-panels-in-kenya/",
+      "destination": "/product/jinko-solar-555w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-pump-controller/",
+      "destination": "/product/mppt-solar-pump-controller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-pumps-in-kenya/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/submersible-water-pump/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jd-diesel-water-pumps-in-kenya/",
+      "destination": "/product-category/diesel-water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pumps-in-kenya/",
+      "destination": "/product-category/solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-pump-controller-in-kenya/",
+      "destination": "/product-category/solar-pump-inverters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-panels-in-kenya/",
+      "destination": "/product-category/solar-panels/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-inverters-in-kenya/",
+      "destination": "/product-category/solar-inverters/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-heater-in-kenya/",
+      "destination": "/product-category/solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-pipes-in-kenya/",
+      "destination": "/product-category/borehole-pipes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/grundfos-pumps-in-kenya/",
+      "destination": "/brand/grundfos-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cri-pumps-in-kenya/",
+      "destination": "/brand/cri-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/franklin-pumps-in-kenya/",
+      "destination": "/brand/franklin-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/empower-pumps-in-kenya/",
+      "destination": "/brand/empower-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/varuna-pumps-in-kenya/",
+      "destination": "/brand/varuna-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-pumps-in-kenya-2/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-water-pumps-in-kenya/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-pump-supplier-in-kenya/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reliable-water-pumps-near-nairobi/",
+      "destination": "/product-category/water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electric-water-pump-prices-in-kenya/",
+      "destination": "/electric-water-pump-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/reliable-borehole-water-pumps-near-nairobi/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-water-pump/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-borehole-water-pump-in-kenya/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/electric-submersible-water-pump-in-kenya/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/submersible-water-pump-in-nairobi/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/submersible-water-pump-in-meru/",
+      "destination": "/product-category/submersible-borehole-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-pump-installation-in-nairobi/",
+      "destination": "/borehole-pumps-installation-in-nairobi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/jd-diesel-water-pumps-in-meru/",
+      "destination": "/product-category/diesel-water-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/varuna-pump/",
+      "destination": "/brand/varuna-pumps/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-powered-water-pumps-available-kenya/",
+      "destination": "/product-category/solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pump-price/",
+      "destination": "/solar-water-pump-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pump-prices-in-nairobi/",
+      "destination": "/solar-water-pump-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/borehole-solar-water-pump-prices-in-kenya/",
+      "destination": "/solar-water-pump-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/best-solar-powered-water-pump-in-kenya/",
+      "destination": "/solar-water-pump-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/what-is-the-best-solar-powered-water-pump-in-kenya/",
+      "destination": "/best-solar-water-pump-brands-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-to-select-solar-water-pump-in-kenya/",
+      "destination": "/choosing-the-right-solar-water-pump-for-your-borehole/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-pump-maintenance-guide-in-kenya/",
+      "destination": "/solar-pump-installation-maintenance-guide/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-pumping-solutionsacdc-pumping/",
+      "destination": "/solar-water-pumping-solutions-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pump-installation-in-nairobi/",
+      "destination": "/solar-water-pumping-solutions-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pumps-for-agriculture/",
+      "destination": "/solar-irrigation-pumps-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-pumps-for-irrigation/",
+      "destination": "/solar-irrigation-pumps-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-pumps-for-irrigation/",
+      "destination": "/best-water-pumps-for-small-scale-irrigation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/dam-liners-in-nairobi/",
+      "destination": "/dam-liners-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tirrigation-company-in-meru/",
+      "destination": "/irrigation-equipment-installation-in-meru/",
+      "statusCode": 301
+    },
+    {
+      "source": "/irrigation-equipment-suppliers-in-kenya/",
+      "destination": "/irrigation-equipment-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/best-solar-panels-prices-in-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cost-of-solar-panels-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/price-of-solar-panel-in-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/price-solar-panel-in-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-panel-cost-in-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-panel-price-list-in-kenya/",
+      "destination": "/solar-panels-prices-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-panels-in-nairobi/",
+      "destination": "/product-category/solar-panels/",
+      "statusCode": 301
+    },
+    {
+      "source": "/top-10-solar-installation-companies-in-kenya/",
+      "destination": "/the-best-solar-panel-companies-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/solar-water-heater-in-nairobi/",
+      "destination": "/best-solar-water-heaters-in-nairobi/",
+      "statusCode": 301
+    },
+    {
+      "source": "/steel-water-tanks-in-kenya/",
+      "destination": "/fabricated-steel-water-tank-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/steel-water-tanks-in-nairobi/",
+      "destination": "/fabricated-steel-water-tank-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/water-treatment-installation-kenya/",
+      "destination": "/solar-panels-installation-in-kenya/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pedrollo-4sr1-42-1-1kw-pump-end-complete-with-1-1kw-motor/",
+      "destination": "/product/pedrollo-4sr1-42-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/veichi-solar-water-pumping-inverter-kenya/",
+      "destination": "/product/veichi-2-2kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-pump-in-kenya/",
+      "destination": "/product/600w-solar-irrigation-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/upvc-borehole-pipes-in-kenya/",
+      "destination": "/product/upvc-borehole-riser-pipe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hober-pumping-inverter-in-kenya-hybrid-inverter/",
+      "destination": "/product/hober-2-2kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-cable-in-nairobi/",
+      "destination": "/product/submersible-pump-cable/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-250w/",
+      "destination": "/product/250w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-300w/",
+      "destination": "/product/300w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-350w-renepv/",
+      "destination": "/product/renepv-350w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-350w-hanti-monocrystalline-pv/",
+      "destination": "/product/hanti-350w-mono-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-410w-jinko/",
+      "destination": "/product/jinko-410w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-450w/",
+      "destination": "/product/jinko-450w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-470w-jinko/",
+      "destination": "/product/jinko-470w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-545w-jinko/",
+      "destination": "/product/jinko-545w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-545w/",
+      "destination": "/product/longi-545w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cri-submersible-pump/",
+      "destination": "/product/cri-3hp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/varuna-submersible-pump/",
+      "destination": "/product/varuna-v4-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/genvik-submersible-pump/",
+      "destination": "/product/genvik-1-5hp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-submersible-pumps/",
+      "destination": "/product/empower-4-inch-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-pump-7-5kw-10hp/",
+      "destination": "/product/empower-7-5kw-10hp-borehole-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/franklin-pump-7-5kw-10hp/",
+      "destination": "/product/franklin-7-5kw-10hp-borehole-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-pump-7-5kw-10hp/",
+      "destination": "/product/grundfos-sp-17-7-5kw-10hp-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/rg-pumps-in-nairobi/",
+      "destination": "/product/rg-submersible-borehole-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-pumps-for-boreholes/",
+      "destination": "/product/solar-borehole-pump-system/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/borehole-pipes-4/",
+      "destination": "/product/4-inch-borehole-pipe/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-motors-in-kenya/",
+      "destination": "/product/4-inch-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-water-heater-300l-tube/",
+      "destination": "/product/300l-solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ja-solar-550-watts-solar-panel-mono/",
+      "destination": "/product/ja-solar-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/longi-solar-panels-560w-prices/",
+      "destination": "/product/longi-hi-mo-5-560w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/585w-solar-panel/",
+      "destination": "/product/ja-solar-585w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jinko-solar-panels-585w-prices/",
+      "destination": "/product/jinko-585w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/600w-solar-panel/",
+      "destination": "/product/ja-solar-600w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-620w-prices/",
+      "destination": "/product/620w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-650w/",
+      "destination": "/product/650w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/phoenix-solar-water-heater-prices/",
+      "destination": "/product/phoenix-solar-water-heater/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jinko-solar-580w-solar-panel/",
+      "destination": "/product/jinko-580w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/black-solar-panels-in-kenya/",
+      "destination": "/product/440w-all-black-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/680w-solar-panels-in-kenya/",
+      "destination": "/product/680w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/700w-solar-panels-in-kenya/",
+      "destination": "/product/700w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ja-solar-panels-560w/",
+      "destination": "/product/ja-solar-560w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/canadian-solar-panels-550w/",
+      "destination": "/product/canadian-solar-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/srne-lithium-battery-10kw-in-nairobi/",
+      "destination": "/product/srne-10kwh-lithium-battery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/srne-lithium-battery-16kwh-nairobi/",
+      "destination": "/product/srne-16kwh-lithium-battery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/srne-lithium-battery-5kwh/",
+      "destination": "/product/srne-5kwh-lithium-battery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/srne-inverter-hybrid-5kwh-nairobi/",
+      "destination": "/product/srne-5kw-hybrid-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-550w-jkm550/",
+      "destination": "/product/jinko-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-570w-jkm570/",
+      "destination": "/product/jinko-570w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-565w-himo565/",
+      "destination": "/product/longi-hi-mo-565w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-590w-himo-590w/",
+      "destination": "/product/longi-hi-mo-590w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panel-550w-himo550w/",
+      "destination": "/product/longi-hi-mo-550w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-600w-himo-001/",
+      "destination": "/product/longi-hi-mo-600w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/solar-panels-620w-himo-002/",
+      "destination": "/product/longi-hi-mo-620w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/power-backup-system-5kwh/",
+      "destination": "/product/5kwh-solar-power-backup-system/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/power-backup-system-10kwh/",
+      "destination": "/product/10kwh-solar-power-backup-system/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-7-5-hp/",
+      "destination": "/product/7-5hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-5-5-hp/",
+      "destination": "/product/5-5hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-4-hp/",
+      "destination": "/product/4hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-3-hp/",
+      "destination": "/product/3hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-2-hp/",
+      "destination": "/product/2hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-11hp/",
+      "destination": "/product/11hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-15hp/",
+      "destination": "/product/15hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-18-5hp-2/",
+      "destination": "/product/18-5hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/submersible-water-pump-22hp/",
+      "destination": "/product/22hp-submersible-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/ja-solar-panels-585w-bifacial/",
+      "destination": "/product/ja-solar-585w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/750w-solar-panel-monocrystalline/",
+      "destination": "/product/750w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jinko-480-watts-monocrystalline-solar-panel/",
+      "destination": "/product/jinko-480w-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/560w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/560w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/565w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/565w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/570w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/570w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/575w-solar-panels-monocrystalline-in-kenya/",
+      "destination": "/product/575w-bifacial-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-in-nairobi/",
+      "destination": "/product/surface-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/battery-in-nairobi/",
+      "destination": "/product/200ah-12v-solar-battery/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/water-pumps-solar-in-kenya/",
+      "destination": "/product/slim-submersible-solar-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-pumps-in-tanzania/",
+      "destination": "/product/grundfos-submersible-pump-tanzania/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-water-pumps-in-tanzania/",
+      "destination": "/product/grundfos-scala2-booster-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-submersible-pumps-in-kenya/",
+      "destination": "/product/grundfos-sp-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/grundfos-5-5kw-motor-in-kenya/",
+      "destination": "/product/grundfos-5-5kw-submersible-motor/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/empower-submersible-pumps-in-kenya/",
+      "destination": "/product/empower-4-inch-borehole-pump-range/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/sunverter-price-in-kenya/",
+      "destination": "/product/dayliff-sunverter-4kw/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/veichi-11kw-inverter/",
+      "destination": "/product/veichi-11kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/veichi-7-5kw-inverter-in-kenya/",
+      "destination": "/product/veichi-7-5kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/hober-inverters-in-kenya/",
+      "destination": "/product/hober-7-5kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/pedrollo-water-pumps-in-kenya/",
+      "destination": "/product/pedrollo-4sr-submersible-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/90kw-pump-inverter/",
+      "destination": "/product/veichi-90kw-solar-pump-inverter/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/advanced-solar-pump-controllers/",
+      "destination": "/product/mppt-solar-pump-controller/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/jd-diesel-water-pumps-in-kenya/",
+      "destination": "/product/jd-diesel-water-pump/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cable-trays-in-kenya/",
+      "destination": "/product/galvanised-cable-tray/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/405w-solar-panel-monocrystalline/",
+      "destination": "/product/jinko-405w-tiger-pro-solar-panel/",
+      "statusCode": 301
+    },
+    {
+      "source": "/product/cable-trunking/",
+      "destination": "/product/perforated-steel-cable-trunking/",
       "statusCode": 301
     },
     {
@@ -741,6 +1671,15 @@
     },
     {
       "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/i/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

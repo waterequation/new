@@ -56,3 +56,9 @@ First set-up:
 5. Vercel, project settings, Git, Deploy Hooks: create one for `main` and paste it in the dashboard under Settings, Publishing & integrations.
 
 Redirects added in the dashboard work as instant redirect pages. Run `npm run sync && npm run redirects` and commit `vercel.json` to turn them into 301s.
+
+## Product pages, pictures and merged addresses
+
+- Each product follows one order: opening, 3 to 5 benefits, specifications, "is it right for you", delivery and returns. The first rewrite is kept in `scripts/copy/`. After that, edit products in the dashboard.
+- `scripts/images.mjs` makes all WebP files at build time and stores them under `/i/`. The first build downloads every picture, so it takes a few minutes longer. Later builds reuse the cache.
+- `data/redirects.json` holds every 301. `merged` = duplicates and competing pages, `renamed` = better product addresses. Run `npm run redirects` after changing it.

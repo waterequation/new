@@ -1,5 +1,5 @@
 import { Img } from './Img';
-import { ChevronDown, ChevronRight, House, LayoutGrid, ShoppingCart, MapPin, Phone, Search, Truck, FileText, BadgePercent, UserRound } from 'lucide-react';
+import { ChevronDown, ChevronRight, House, LayoutGrid, ShoppingCart, MapPin, Phone, Search, Truck, FileText, BadgePercent, UserRound, Flame, Package, BadgeCheck } from 'lucide-react';
 import { CATEGORIES, counties, deals, inCat, stocked, stockedKids, topBrands, topPick } from '@/lib/catalog';
 import { SERVICES, type Cat } from '@/lib/taxonomy';
 import { SITE, img, ksh, wa } from '@/lib/site';
@@ -24,6 +24,11 @@ function Mega({ c }: { c: Cat }) {
 function ServicesMega() {
   return <div className="mega svc">{SERVICES.map((s) => <div key={s.key}><a className="svc-h" href={`/${s.slug}/`}><span className="ibox"><Icon name={s.icon} size={18} /></span>{s.name}</a><ul>{counties(s.key).map((c) => <li key={c.href}><a href={c.href}>{c.county}</a></li>)}</ul></div>)}</div>;
 }
+function DealsMega() {
+  const best = deals[0], tiles: [typeof Flame, string, string, string][] = [[Flame, 'All deals', `${deals.length} products below their usual price`, '/deals/'], [Package, 'New arrivals', 'Latest stock in the shop', '/new-arrivals/'], [BadgeCheck, 'Shop by brand', 'Grundfos, Veichi, Jinko, SRNE…', '/brand/'], [LayoutGrid, 'All categories', 'Pumps, solar, batteries and more', '/product-category/']];
+  return <div className="mega dealm"><ul>{tiles.map(([I, a, b, h]) => <li key={h}><a href={h}><span className="ibox big"><I size={23} strokeWidth={2} aria-hidden /></span><span><b>{a}</b><small>{b}</small></span></a></li>)}</ul>
+    {best && <div className="mega-p"><span className="tag">Biggest saving</span><a href={best.href} className="mega-pi"><span className="off">−{best.off}%</span><Img widths={[320]} src={img(best.images[0].src)} alt={best.name} width={220} height={160} sizes="220px" /></a><a className="mega-pn" href={best.href}>{best.name}</a><p><strong>{ksh(best.price)}</strong><del>{ksh(best.was)}</del></p><a className="btn amber wide" href="/deals/">See all deals <ChevronRight size={16} aria-hidden /></a></div>}</div>;
+}
 export default function Header() {
   const nav = stocked.filter((c) => c.nav !== false);
   return <header>
@@ -36,7 +41,7 @@ export default function Header() {
         <a className="hd-act q" href="/contact/"><span className="hd-ic amber"><FileText size={21} strokeWidth={1.7} aria-hidden /></span><span className="hd-tx"><small>Installation</small><strong>Get a quote</strong></span></a><a className="hd-act acc" href="/account/" aria-label="My account"><span className="hd-ic amber"><UserRound size={22} strokeWidth={2.2} aria-hidden /></span><span className="hd-tx"><small>Hello,</small><strong data-user>Sign in</strong></span></a><CartLink /></div>
     </div>
     <div className="nav"><div className="wrap"><Explore><ul>{CATEGORIES.map((c) => <li key={c.slug}><a href={url(c)}><Icon name={c.icon} /><span>{c.name}</span>{stockedKids(c).length > 0 && <ChevronRight size={15} aria-hidden />}</a>{stockedKids(c).length > 0 && <ul>{stockedKids(c).map((k) => <li key={k.slug}><a href={url(k)}>{k.name}</a></li>)}</ul>}</li>)}</ul><a className="all" href="/product-category/">View all categories →</a></Explore>
-      <nav aria-label="Main navigation"><ul>{nav.map((c) => <li key={c.slug}><a href={url(c)}>{c.short ?? c.name}<ChevronDown size={14} aria-hidden /></a><Mega c={c} /></li>)}<li><a href="/services/">Services<ChevronDown size={14} aria-hidden /></a><ServicesMega /></li><li className="deal"><a href="/deals/"><BadgePercent size={17} aria-hidden />Deals</a></li></ul></nav></div></div>
+      <nav aria-label="Main navigation"><ul>{nav.map((c) => <li key={c.slug}><a href={url(c)}>{c.short ?? c.name}<ChevronDown size={14} aria-hidden /></a><Mega c={c} /></li>)}<li><a href="/services/">Services<ChevronDown size={14} aria-hidden /></a><ServicesMega /></li><li className="deal"><a href="/deals/"><BadgePercent size={17} aria-hidden />Deals<ChevronDown size={14} aria-hidden /></a><DealsMega /></li></ul></nav></div></div>
   </header>;
 }
 /** Phone menu drawer and bottom bar. */

@@ -9,8 +9,9 @@ const js = (await readFile('public/site.js', 'utf8')).replace(/^\s*\/\/.*$/gm, '
 const jsPath = `/assets/site.${createHash('sha256').update(js).digest('hex').slice(0, 10)}.js`;
 const css = new Map(); let before = 0, after = 0, n = 0;
 const sheet = async (href) => { if (!css.has(href)) css.set(href, await readFile(path.join(OUT, href.split('?')[0]), 'utf8')); return css.get(href); };
-// Chrome fetches a page as the visitor is about to tap its link, so it opens at once.
-const rules = JSON.stringify({ prefetch: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }, { not: { href_matches: '/cart/*' } }] }, eagerness: 'moderate' }] });
+// Chrome builds the next page, pictures included, as the visitor is about to open it.
+const same = { and: [{ href_matches: '/*' }, { not: { href_matches: '/*\\?*' } }, { not: { href_matches: '/cart/*' } }, { not: { href_matches: '/account/*' } }, { not: { href_matches: '/admin/*' } }] };
+const rules = JSON.stringify({ prefetch: [{ where: same, eagerness: 'moderate' }], prerender: [{ where: same, eagerness: 'moderate' }] });
 for (const f of files.filter((x) => x.endsWith('.html'))) {
   let h = await readFile(f, 'utf8'); before += h.length; n++;
   const sheets = [...h.matchAll(/<link rel="stylesheet" href="([^"]+)"[^>]*>/g)].map((m) => m[1]);

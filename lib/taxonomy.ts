@@ -3,12 +3,12 @@ import data from '../data/taxonomy.json' with { type: 'json' };
  * Topical map, core section: what Water Equation Solar sells.
  * Each product belongs to exactly one type, chosen by rules below, so a pump can never sit under a solar panel category.
  */
-export type Cat = { slug: string; name: string; short?: string; icon: string; intro: string; children?: Cat[]; quoteOnly?: boolean; topic: string; service?: string; synonyms?: string[]; nav?: boolean };
+export type Cat = { slug: string; name: string; short?: string; icon: string; intro: string; children?: Cat[]; quoteOnly?: boolean; topic: string; service?: string; synonyms?: string[]; nav?: boolean; guide?: string };
 
-type Row = { slug: string; name: string; short: string | null; parent_slug: string | null; intro: string; icon: string; topic: string; service: string | null; synonyms: string[]; quote_only: boolean; show_in_nav: boolean; position: number };
+type Row = { slug: string; name: string; short: string | null; parent_slug: string | null; intro: string; icon: string; topic: string; service: string | null; synonyms: string[]; quote_only: boolean; show_in_nav: boolean; position: number; guide?: string };
 /** Categories and brands are edited in the dashboard and saved to data/taxonomy.json by scripts/sync.mjs. */
 const rows = [...(data.categories as Row[])].sort((a, b) => a.position - b.position);
-const cat = (r: Row): Cat => { const kids = rows.filter((k) => k.parent_slug === r.slug).map(cat); return { slug: r.slug, name: r.name, icon: r.icon, topic: r.topic, intro: r.intro, nav: r.show_in_nav, ...(r.short && { short: r.short }), ...(r.service && { service: r.service }), ...(r.synonyms?.length && { synonyms: r.synonyms }), ...(r.quote_only && { quoteOnly: true }), ...(kids.length && { children: kids }) }; };
+const cat = (r: Row): Cat => { const kids = rows.filter((k) => k.parent_slug === r.slug).map(cat); return { slug: r.slug, name: r.name, icon: r.icon, topic: r.topic, intro: r.intro, nav: r.show_in_nav, ...(r.guide && { guide: r.guide }), ...(r.short && { short: r.short }), ...(r.service && { service: r.service }), ...(r.synonyms?.length && { synonyms: r.synonyms }), ...(r.quote_only && { quoteOnly: true }), ...(kids.length && { children: kids }) }; };
 export const CATEGORIES: Cat[] = rows.filter((r) => !r.parent_slug).map(cat);
 export const ALL_CATS: (Cat & { parent?: Cat })[] = CATEGORIES.flatMap((c) => [c, ...(c.children ?? []).map((k) => ({ ...k, parent: c }))]);
 export const catBySlug = new Map(ALL_CATS.map((c) => [c.slug, c]));
@@ -35,7 +35,7 @@ export function typeFor(name: string): string {
   return 'solar-panel-ranges';
 }
 
-export const BRANDS: { slug: string; name: string; test: RegExp; aliases: string[] }[] = [...data.brands].sort((a, b) => a.position - b.position).map((b) => ({ slug: b.slug, name: b.name, aliases: b.aliases as string[], test: new RegExp(`\\b(?:${b.match || b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![a-z])`, 'i') }));
+export const BRANDS: { slug: string; name: string; test: RegExp; aliases: string[]; guide: string }[] = [...data.brands].sort((a, b) => a.position - b.position).map((b) => ({ slug: b.slug, name: b.name, aliases: b.aliases as string[], guide: (b as { guide?: string }).guide ?? '', test: new RegExp(`\\b(?:${b.match || b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![a-z])`, 'i') }));
 
 /** Outer section: guide topics, each pointing back to the shop category it supports. */
 export const TOPICS: { slug: string; name: string; intro: string; cats: string[]; service?: string }[] = [

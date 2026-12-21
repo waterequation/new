@@ -33,6 +33,24 @@
   /* pictures that wait */
   const wake = (r) => $$('img[data-src]', r).forEach((i) => { i.sizes = i.dataset.sizes; i.srcset = i.dataset.srcset; i.src = i.dataset.src; delete i.dataset.src; });
 
+  ex?.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && $('button', ex).setAttribute('aria-expanded', true));
+  ex?.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && explore(false));
+
+  /* The blurred stand-in behind a picture goes away once the picture is there. */
+  const clear = (i) => { if (i.style.background) i.style.background = ''; };
+  document.addEventListener('load', (e) => e.target.tagName === 'IMG' && clear(e.target), true); $$('img[style]').forEach((i) => i.complete && i.naturalWidth && clear(i));
+
+  /* Speed. Once the page is up, fetch the rest of its pictures so they are ready before anyone scrolls to them. */
+  const light = navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType || '');
+  const early = () => { const l = $$('main img[loading=lazy]'); let i = 0; const next = () => { const g = l[i++]; if (!g) return; g.loading = 'eager'; g.complete ? next() : (g.addEventListener('load', next, { once: true }), g.addEventListener('error', next, { once: true })); }; for (let k = 0; k < 6; k++) next(); };
+  if (!light) { const start = () => setTimeout(early, 200); document.readyState === 'complete' ? start() : addEventListener('load', start); }
+  /* Safari and Firefox have no prerendering, so fetch the next page when a link is hovered or touched. */
+  if (!light && !HTMLScriptElement.supports?.('speculationrules')) {
+    const seen = new Set(), warm = (e) => { const a = e.target.closest?.('a[href]'); if (!a || a.origin !== location.origin || a.search || /^\/(cart|account|admin)\//.test(a.pathname) || seen.has(a.pathname) || a.pathname === location.pathname) return; seen.add(a.pathname); document.head.append(el('link', { rel: 'prefetch', href: a.pathname })); };
+    document.addEventListener('pointerover', warm, { passive: true }); document.addEventListener('touchstart', warm, { passive: true });
+  }
+  document.addEventListener('prerenderingchange', () => { read(); count(); });
+
   /* hero */
   const hero = $('[data-hero]');
   if (hero) {
@@ -54,7 +72,7 @@
     else if (b.dataset.buy) { put(JSON.parse(b.dataset.buy), false); location.href = '/cart/'; }
     else if ('menu' in b.dataset) menu(true);
     else if ('close' in b.dataset) menu(false);
-    else if (b.parentElement === ex) explore(!ex.classList.contains('open'));
+    else if (b.parentElement === ex) explore(e.pointerType === 'mouse' && matchMedia('(hover:hover)').matches ? true : !ex.classList.contains('open'));
     else if (b.dataset.slide) { const r = $('.rail', b.parentElement); r.scrollBy({ left: b.dataset.slide * r.clientWidth * 0.85, behavior: 'smooth' }); }
     else if (b.getAttribute('role') === 'tab') {
       const box = b.closest('[data-tabs]'), all = $$('[role=tab]', box), i = all.indexOf(b), rail = $('.rail', box);

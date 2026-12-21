@@ -20,6 +20,7 @@ let uid = 0;
 export function field(f, v) {
   const id = 'f' + ++uid; let e, get, hint = f.hint && h('small', { id: id + 'h' }, f.hint);
   const a = { id, placeholder: f.placeholder ?? '', required: !!f.required, 'aria-describedby': f.hint ? id + 'h' : null };
+  if (f.type === 'rich') { const r = rich(v, f.label), w = h('div', { class: 'f' }, h('span', { class: 'lab' }, f.label), r, hint); w.get = r.get; w.input = r.querySelector('.ed'); return w; }
   if (f.type === 'check') { e = h('input', { id, type: 'checkbox', checked: !!v }); const w = h('label', { class: 'sw' }, e, h('span', {}, h('b', {}, f.label), hint)); w.get = () => e.checked; w.input = e; return w; }
   if (f.type === 'select') { e = h('select', a, f.options.map((o) => { const [val, t] = Array.isArray(o) ? o : [o, o]; return h('option', { value: val, selected: String(val) === String(v ?? '') }, t); })); get = () => e.value || null; }
   else if (f.type === 'area' || f.type === 'lines') { e = h('textarea', { ...a, rows: f.rows ?? 4, value: f.type === 'lines' ? (v ?? []).join('\n') : v ?? '' }); get = () => (f.type === 'lines' ? e.value.split('\n').map((x) => x.trim()).filter(Boolean) : e.value.trim()); }
