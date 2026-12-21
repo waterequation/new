@@ -1,0 +1,21 @@
+// Writes out/serve.json, so the 301 redirects and headers in vercel.json also work on the live host (HostAfrica HCode), which runs `serve out` and ignores vercel.json.
+// Every old address also gets a small page that moves the visitor on, for any host that supports neither file.
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+const v = JSON.parse(await readFile('vercel.json', 'utf8')), site = JSON.parse(await readFile('data/settings.json', 'utf8')).redirects;
+const list = v.redirects.filter((r) => r.statusCode === 301).map((r) => [r.source.replace(/(.)\/$/, '$1'), r.destination]);
+for (const [a, b] of site) if (!list.some(([s]) => s === a.replace(/(.)\/$/, '$1'))) list.unshift([a.replace(/(.)\/$/, '$1'), b]);
+const plain = (s) => !/[:(*]/.test(s);
+const redirects = list.map(([source, destination]) => source.startsWith('/wp-content/uploads/')
+  ? { source: '/wp-content/uploads/:y/:m/:file', destination: destination.replace('$1', ':y/:m/:file'), type: 301 } : { source: source.replace('(.*)', '*'), destination, type: 301 });
+const glob = (s) => s.replace('(.*)', '**');
+const config = { trailingSlash: true, directoryListing: false, redirects, headers: v.headers.map((h) => ({ ...h, source: glob(h.source) })) };
+await writeFile('out/serve.json', JSON.stringify(config));
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'), root = path.resolve('out') + path.sep; let n = 0;
+const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.waterequationsolar.com').replace(/\/$/, '').replace('//waterequationsolar.com', '//www.waterequationsolar.com');
+for (const [from, to] of list) {
+  if (!plain(from) || /\.\w+$/.test(from)) continue; const dir = path.join('out', decodeURIComponent(from)), f = path.join(dir, 'index.html');
+  if (!path.resolve(dir).startsWith(root) || (await access(f).then(() => true, () => false))) continue;
+  await mkdir(dir, { recursive: true }); await writeFile(f, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0;url=${esc(to)}"><link rel="canonical" href="${esc(to.startsWith('/') ? base + to : to)}"></head><body><a href="${esc(to)}">This page has moved</a></body></html>`); n++;
+}
+console.log(`${redirects.length} redirects in serve.json, ${n} redirect pages`);

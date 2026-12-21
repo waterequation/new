@@ -12,14 +12,14 @@ export const generateStaticParams = () => docs.map(({ slug }) => ({ slug }));
 const LEGAL = ['privacy-policy', 'refund_returns', 'about'];
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const d = docBySlug.get((await params).slug)!; const url = `/${d.slug}/`;
-  return { title: d.title.length > 48 ? { absolute: d.title } : d.title, description: d.description, alternates: { canonical: url }, openGraph: { title: d.title, description: d.description, url, type: d.type === 'post' ? 'article' : 'website', ...(d.image && { images: [img(d.image)] }) } };
+  return { title: d.seoTitle ? { absolute: d.seoTitle } : d.title.length > 48 ? { absolute: d.title } : d.title, ...(d.noindex && { robots: { index: false, follow: true } }), description: d.description, alternates: { canonical: url }, openGraph: { title: d.title, description: d.description, url, type: d.type === 'post' ? 'article' : 'website', ...(d.image && { images: [img(d.image)] }) } };
 }
 export default async function Page({ params }: P) {
   const d = docBySlug.get((await params).slug)!, L = linkedDocs.get(d.slug)!, url = `/${d.slug}/`;
-  const topic = TOPICS.find((t) => t.slug === d.cluster)!, sv = SERVICES.find((s) => s.key === d.service?.[0]), legal = LEGAL.includes(d.slug);
+  const topic = (TOPICS.find((t) => t.slug === d.cluster) ?? TOPICS[0]), sv = SERVICES.find((s) => s.key === d.service?.[0]), legal = LEGAL.includes(d.slug);
   const heads = [...L.html.matchAll(/<h2[^>]*id="(s\d+)"[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => [m[1], plain(m[2])]);
   const crumbs: Crumb[] = legal ? [[d.title, url]] : sv ? [['Services', '/services/'], ...(d.slug === sv.slug ? [] : [[sv.name, `/${sv.slug}/`] as Crumb]), [d.title, url]] : d.type === 'page' ? [['Services', '/services/'], [d.title, url]] : [['Guides', '/news/'], [topic.name, `/news/topic/${topic.slug}/`], [d.title, url]];
-  const cats = topic.cats.map((c) => catBySlug.get(c)!); const shop = relatedProducts(url, 4).filter((p) => p); const day = (s: string) => new Date(s.replace(' ', 'T') + 'Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const cats = topic.cats.flatMap((c) => catBySlug.get(c) ?? []); const shop = relatedProducts(url, 4).filter((p) => p); const day = (s: string) => new Date(s.replace(' ', 'T') + 'Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const org = { '@id': SITE.url + '/#org' };
   return <div className="wrap"><Crumbs items={crumbs} /><div className={legal ? 'art solo' : 'art'}><article className="card pad prose"><h1>{d.title}</h1>
       {d.type === 'post' && <p className="meta">By {d.author} · Updated <time dateTime={d.modified.slice(0, 10)}>{day(d.modified)}</time></p>}

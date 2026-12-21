@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { catBySlug, counties, docBySlug, inCat, pageCount, posts, stockedKids, topBrands } from '@/lib/catalog';
-import { docsForCat } from '@/lib/linker';
+import { docsForCat, linkHtml } from '@/lib/linker';
 import { SERVICES, TOPICS } from '@/lib/taxonomy';
-import { cut, wa } from '@/lib/site';
+import { cut, plain, wa } from '@/lib/site';
 import { Banner, Listing } from './Listing';
-import { GuideCard, HelpBand, Sec, type Crumb } from './Ui';
+import { Guide, GuideCard, HelpBand, Sec, type Crumb } from './Ui';
 
 const u = (s: string) => `/product-category/${s}/`;
 export function categoryMeta(slug: string, page: number): Metadata {
@@ -26,6 +26,7 @@ export function CategoryView({ slug, page }: { slug: string; page: number }) {
     {kids.length > 0 && <nav className="chips row" aria-label="Types"><span>{c.parent ? 'Related types' : 'Shop by type'}</span>{kids.map((k) => <a key={k.slug} href={u(k.slug)}>{k.name}</a>)}</nav>}
     {tb.length > 1 && <nav className="chips row" aria-label="Brands"><span>Brands</span>{tb.map((b) => <a key={b.slug} href={`/brand/${b.slug}/`}>{b.name}</a>)}</nav>}
     {items.length > 0 ? <Listing items={items} page={page} base={u(slug)} /> : <section className="card pad quoteonly"><h2>Made to your site, priced by quote</h2><p>We do not list fixed prices for {c.name.toLowerCase()}, because size and site conditions change the cost. Send us the details below and we will reply with a recommendation and a price.</p><p><a className="btn orange" href={wa(`Hello Water Equation Solar, I would like a quote for ${c.name.toLowerCase()}.`)} target="_blank" rel="noopener">Ask for a quote</a>{sd && <a className="btn line" href={`/${sd.slug}/`}>See the installation service</a>}</p></section>}
+    {page === 1 && c.guide && <Guide title={`${c.name} buying guide`} html={linkHtml(c.guide, u(slug), c.topic, plain(c.guide).split(' ').length, c.name).html} />}
     {page === 1 && sv && <Sec title={`${sv.name} by county`} more={['How the service works', `/${sv.slug}/`]}><div className="chips">{counties(sv.key).map((x) => <a key={x.href} href={x.href}>{sv.name} in {x.county}</a>)}</div></Sec>}
     {page === 1 && guides.length > 0 && <Sec title="Read before you buy" more={['More guides', `/news/topic/${TOPICS.find((t) => t.slug === c.topic)!.slug}/`]}><div className="guides">{guides.map((d) => <GuideCard key={d.slug} d={d} />)}</div></Sec>}
     <HelpBand title={`Need help choosing ${c.name.toLowerCase()}?`} /></div>;

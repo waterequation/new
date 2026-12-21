@@ -68,7 +68,7 @@ for (const [slug, l] of Object.entries(EXTRA)) { const d = docs.find((x) => x.sl
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/ /g, '\\s+');
 const ALL = new RegExp(`(?<![\\w-])(${[...phrases.keys()].sort((a, b) => b.length - a.length).map(esc).join('|')})(?![\\w-])`, 'gi');
 
-const moved: Record<string, string> = { ...redirects.duplicates, ...redirects.notFound, ...redirects.wordpress };
+const moved: Record<string, string> = { ...redirects.duplicates, ...redirects.notFound, ...redirects.wordpress, ...redirects.merged, ...redirects.renamed };
 const valid = new Set<string>(['/', '/shop/', '/cart/', '/contact/', '/about/', '/services/', '/projects/', '/news/', '/deals/', '/new-arrivals/', '/brand/', '/product-category/',
   ...docs.map((d) => `/${d.slug}/`), ...products.map((p) => p.href), ...ALL_CATS.map((c) => `/product-category/${c.slug}/`), ...brands.map((b) => `/brand/${b.slug}/`), ...TOPICS.map((t) => `/news/topic/${t.slug}/`)]);
 /** Points an old internal href straight at its final page, so no internal link goes through a redirect. Null = no such page. */

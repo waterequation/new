@@ -3,15 +3,16 @@ import { ALL_CATS, TOPICS } from './taxonomy';
 import { abs, img } from './site';
 type Entry = { path: string; mod?: string; images?: string[] };
 const doc = (d: (typeof docs)[number]): Entry => ({ path: `/${d.slug}/`, mod: d.modified.slice(0, 10), images: d.image ? [img(d.image)] : [] });
+const open = docs.filter((d) => !d.noindex);
 const INFO = ['about', 'privacy-policy', 'refund_returns'];
 /** One group per page type, so Search Console shows indexing for each on its own. Canonical, indexable pages only. */
 export const GROUPS: Record<string, Entry[]> = {
-  products: products.map((p) => ({ path: p.href, images: p.images.filter((i) => !i.src.startsWith('/')).map((i) => img(i.src)) })),
+  products: products.filter((p) => !p.noindex).map((p) => ({ path: p.href, images: p.images.filter((i) => !i.src.startsWith('/')).map((i) => img(i.src)) })),
   categories: [{ path: '/shop/' }, { path: '/product-category/' }, ...ALL_CATS.filter((c) => inCat(c.slug).length).map((c) => ({ path: `/product-category/${c.slug}/` }))],
   brands: [{ path: '/brand/' }, ...brands.filter((b) => b.count > 1).map((b) => ({ path: `/brand/${b.slug}/` }))],
-  services: [{ path: '/services/' }, ...docs.filter((d) => d.type === 'page' && !INFO.includes(d.slug)).map(doc)],
-  guides: [{ path: '/news/' }, ...TOPICS.map((t) => ({ path: `/news/topic/${t.slug}/` })), ...posts.map(doc)],
-  pages: [{ path: '/' }, { path: '/contact/' }, { path: '/projects/' }, { path: '/deals/' }, { path: '/new-arrivals/' }, ...docs.filter((d) => INFO.includes(d.slug)).map((d) => ({ path: `/${d.slug}/`, mod: d.modified.slice(0, 10) }))],
+  services: [{ path: '/services/' }, ...open.filter((d) => d.type === 'page' && !INFO.includes(d.slug)).map(doc)],
+  guides: [{ path: '/news/' }, ...TOPICS.map((t) => ({ path: `/news/topic/${t.slug}/` })), ...posts.filter((d) => !d.noindex).map(doc)],
+  pages: [{ path: '/' }, { path: '/contact/' }, { path: '/projects/' }, { path: '/deals/' }, { path: '/new-arrivals/' }, ...open.filter((d) => INFO.includes(d.slug)).map((d) => ({ path: `/${d.slug}/`, mod: d.modified.slice(0, 10) }))],
 };
 const x = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const HEAD = '<?xml version="1.0" encoding="UTF-8"?>\n';

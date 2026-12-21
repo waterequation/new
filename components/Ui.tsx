@@ -1,22 +1,22 @@
 import type { ReactNode } from 'react';
-import type { Doc, Product } from '@/lib/catalog';
-import { abs, img, ksh, wa, webp } from '@/lib/site';
+import { badge, type Doc, type Product } from '@/lib/catalog';
+import { SITE, abs, img, ksh, wa, webp } from '@/lib/site';
 import { AddButton, BuyNow } from './Cart';
 import { WhatsApp } from './Icon';
 import { Img } from './Img';
 
 export const Ld = ({ data }: { data: object }) => <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
-export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160) });
+export const line = (p: Product) => ({ slug: p.slug, name: p.name, price: p.price, image: webp(img(p.images[0].src), 160, true) });
 export const orderText = (p: Product) => `Hello Water Equation Solar, I would like to order: ${p.name}${p.price ? ` (${ksh(p.price)})` : ''}.`;
 export const alt = (p: Product) => p.images[0]?.alt || p.name;
 
 export function Price({ p }: { p: Product }) { return <p className="price">{p.was > 0 && <del>{ksh(p.was)}</del>}<strong>{p.price ? ksh(p.price) : 'Ask for price'}</strong></p>; }
-export function ProductCard({ p, priority }: { p: Product; priority?: boolean }) {
-  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{p.off > 0 && <span className="off">−{p.off}%</span>}<Img src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} widths={[320, 480]} sizes="(max-width:760px) 46vw, 310px" priority={priority} /></a>
+export function ProductCard({ p, priority, eager }: { p: Product; priority?: boolean; eager?: boolean }) {
+  return <article className="pc"><a href={p.href} className="pc-i" tabIndex={-1} aria-hidden>{badge(p) && <span className="flag">{badge(p)}</span>}{p.off > 0 && <span className="cut">−{p.off}%</span>}<Img card src={img(p.images[0].src)} alt={alt(p)} width={320} height={320} widths={[320, 480]} sizes="(max-width:760px) 44vw, 270px" priority={priority} eager={eager} /></a>
     <div className="pc-b"><a className="pc-c" href={`/product-category/${p.type.slug}/`}>{p.type.name}</a><h3><a href={p.href}>{p.name}</a></h3><Price p={p} /><p className={p.inStock ? 'stock' : 'stock no'}>{p.inStock ? 'In stock' : 'Out of stock'}</p>
       <div className="pc-a"><BuyNow item={line(p)} className="pill" label={p.price ? 'Buy now' : 'Get price'} /><AddButton item={line(p)} /><a className="round blue" href={wa(orderText(p))} target="_blank" rel="noopener" aria-label={`Order ${p.name} on WhatsApp`}><WhatsApp size={18} /></a></div></div></article>;
 }
-export const Grid = ({ items, eager = 0 }: { items: Product[]; eager?: number }) => <div className="grid">{items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < eager} />)}</div>;
+export const Grid = ({ items, eager = 0 }: { items: Product[]; eager?: number }) => <div className="grid">{items.map((p, i) => <ProductCard key={p.slug} p={p} priority={i < Math.min(eager, 2)} eager={i < eager} />)}</div>;
 export function GuideCard({ d }: { d: Doc }) { return <article className="gc">{d.image && <Img src={img(d.image)} alt={d.title} width={380} height={214} widths={[320, 480]} sizes="(max-width:760px) 120px, 330px" />}<div><h3><a href={`/${d.slug}/`}>{d.title}</a></h3><p>{d.description}</p></div></article>; }
 export const List = ({ name, url, items }: { name: string; url: string; items: { name: string; href: string }[] }) => <Ld data={{ '@context': 'https://schema.org', '@type': 'CollectionPage', name, url: abs(url), isPartOf: { '@id': abs('/#web') }, mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, name: i.name, url: abs(i.href) })) } }} />;
 export type Crumb = [name: string, href: string];
@@ -30,5 +30,7 @@ export function Pager({ base, page, pages }: { base: string; page: number; pages
   return <nav className="pager" aria-label="Pages">{page > 1 && <a href={u(page - 1)}>‹ Previous</a>}{Array.from({ length: pages }, (_, i) => i + 1).map((n) => <a key={n} href={u(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined}>{n}</a>)}{page < pages && <a href={u(page + 1)}>Next ›</a>}</nav>;
 }
 export function HelpBand({ title = 'Not sure what your site needs?', text = 'Tell us your borehole depth, daily water use or monthly power bill, and we will recommend a system and send a price.' }: { title?: string; text?: string }) {
-  return <section className="help"><div><h2>{title}</h2><p>{text}</p></div><div><a className="btn white" href="tel:+254738344112">Call +254 738 344 112</a><a className="btn blue2" href={wa('Hello Water Equation Solar, I would like some advice.')} target="_blank" rel="noopener"><WhatsApp /> Chat on WhatsApp</a></div></section>;
+  return <section className="help"><div><h2>{title}</h2><p>{text}</p></div><div><a className="btn white" href={`tel:${SITE.tel}`}>Call {SITE.phone}</a><a className="btn blue2" href={wa('Hello Water Equation Solar, I would like some advice.')} target="_blank" rel="noopener"><WhatsApp /> Chat on WhatsApp</a></div></section>;
 }
+/** Buying guide shown under a shop listing. */
+export const Guide = ({ title, html }: { title: string; html: string }) => html ? <section className="card pad prose guide"><h2>{title}</h2><div dangerouslySetInnerHTML={{ __html: html }} /></section> : null;

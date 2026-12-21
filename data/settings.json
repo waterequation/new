@@ -1,0 +1,130 @@
+{
+ "contact": {
+  "phone": "+254 738 344 112",
+  "whatsapp": "254738344112",
+  "email": "info@waterequationsolar.com",
+  "address": "Avon Business Park, Industrial Area, Nairobi",
+  "hours": "Mon to Fri, 9am to 5pm",
+  "facebook": "https://web.facebook.com/waterequationsolarsystem",
+  "tiktok": "https://www.tiktok.com/@waterequationtv",
+  "youtube": "https://www.youtube.com/@WaterEquationTV",
+  "map": "https://maps.app.goo.gl/ngaKQgbnH93gnhvb8"
+ },
+ "home": {
+  "sections": [
+   {
+    "key": "trust",
+    "on": true
+   },
+   {
+    "key": "popular",
+    "on": true
+   },
+   {
+    "key": "by-category",
+    "on": true
+   },
+   {
+    "key": "by-job",
+    "on": true
+   },
+   {
+    "key": "deals",
+    "on": true
+   },
+   {
+    "key": "categories",
+    "on": true
+   },
+   {
+    "key": "services",
+    "on": true
+   },
+   {
+    "key": "help",
+    "on": true
+   },
+   {
+    "key": "brands",
+    "on": true
+   },
+   {
+    "key": "guides",
+    "on": true
+   }
+  ],
+  "slides": [
+   {
+    "slug": "empower-7-5kw-10hp-borehole-pump",
+    "title": [
+     "Empower Borehole",
+     "Pump 7.5kW 10HP"
+    ],
+    "photo": 1,
+    "focus": "30% 12%",
+    "facts": [
+     "7.5kW (10HP) motor class",
+     "Three-phase, 380 to 415V",
+     "For farm storage and irrigation"
+    ]
+   },
+   {
+    "slug": "jinko-solar-555w-solar-panel",
+    "title": [
+     "Jinko Tiger Neo",
+     "555W Solar Panel"
+    ],
+    "photo": 1,
+    "focus": "50% 78%",
+    "facts": [
+     "N-type monocrystalline cells",
+     "About 21.48% efficiency",
+     "30-year power warranty"
+    ]
+   },
+   {
+    "slug": "seven-ss-solar-water-heater",
+    "title": [
+     "Seven SS Solar",
+     "Water Heater"
+    ],
+    "photo": 0,
+    "focus": "64% 50%",
+    "facts": [
+     "150L, 200L and 300L options",
+     "Gravity-feed or pressurised",
+     "For homes and guesthouses"
+    ]
+   },
+   {
+    "slug": "ja-solar-600w-bifacial-solar-panel",
+    "title": [
+     "JA Solar 600W",
+     "Bifacial Panel"
+    ],
+    "photo": 1,
+    "focus": "60% 22%",
+    "facts": [
+     "600W rated output",
+     "Bifacial TOPCon cells",
+     "For rooftops, farms and pumping"
+    ]
+   },
+   {
+    "slug": "varuna-v4-submersible-pump",
+    "title": [
+     "Varuna Borehole",
+     "& Farm Pumps"
+    ],
+    "photo": 0,
+    "focus": "50% 10%",
+    "facts": [
+     "Submersible and borehole models",
+     "For homes, farms and industry",
+     "Sized to your borehole"
+    ]
+   }
+  ]
+ },
+ "redirects": []
+}
