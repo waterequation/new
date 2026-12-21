@@ -1,0 +1,37 @@
+# Puts dashboard edits on the website. Every 10 minutes it reads the shop data from Supabase.
+# When something public changed, it commits data/ to main, and HCode rebuilds the site from main.
+name: Publish dashboard edits
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/sync.mjs
+      - name: Commit what changed
+        run: |
+          git add data
+          if git diff --cached --quiet -- data ':!data/synced.json'; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update shop data from the dashboard"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      # GitHub pauses timed jobs after 60 quiet days. This resets that clock.
+      - run: gh workflow enable publish.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

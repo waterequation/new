@@ -13,27 +13,7 @@ export const CATEGORIES: Cat[] = rows.filter((r) => !r.parent_slug).map(cat);
 export const ALL_CATS: (Cat & { parent?: Cat })[] = CATEGORIES.flatMap((c) => [c, ...(c.children ?? []).map((k) => ({ ...k, parent: c }))]);
 export const catBySlug = new Map(ALL_CATS.map((c) => [c.slug, c]));
 
-/** Used when a product has no category yet. First rule that matches the name wins. */
-export function typeFor(name: string): string {
-  const n = name.toLowerCase();
-  const w = Number(n.match(/(\d{3})\s?(?:w\b|watts)/)?.[1] ?? 0);
-  if (/cable tray|trunking/.test(n)) return 'cable-management';
-  if (/submersible cable/.test(n)) return 'submersible-cable';
-  if (/pipe/.test(n)) return 'borehole-pipes';
-  if (/backup/.test(n)) return 'power-backup-systems';
-  if (/battery/.test(n)) return 'lithium-batteries';
-  if (/(pump|pumping).*(inverter|controller)|sunverter|veichi|hober/.test(n)) return 'solar-pump-inverters';
-  if (/inverter/.test(n)) return 'hybrid-inverters';
-  if (/heater|heating|solar water \d+l/.test(n)) return 'solar-water-heater';
-  if (/motor/.test(n) && !/pump end/.test(n)) return 'pump-motors';
-  if (/diesel/.test(n)) return 'diesel-water-pumps';
-  if (/solar.*pump|pump.*solar/.test(n)) return 'solar-water-pump';
-  if (/pump/.test(n)) return 'submersible-borehole-pumps';
-  if (w >= 580) return 'solar-panels-580w-and-above';
-  if (w >= 500) return 'solar-panels-500w-to-575w';
-  if (w) return 'solar-panels-under-500w';
-  return 'solar-panel-ranges';
-}
+export { typeFor } from './type-for.js';
 
 export const BRANDS: { slug: string; name: string; test: RegExp; aliases: string[]; guide: string }[] = [...data.brands].sort((a, b) => a.position - b.position).map((b) => ({ slug: b.slug, name: b.name, aliases: b.aliases as string[], guide: (b as { guide?: string }).guide ?? '', test: new RegExp(`\\b(?:${b.match || b.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(?![a-z])`, 'i') }));
 

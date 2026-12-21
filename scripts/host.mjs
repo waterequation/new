@@ -1,8 +1,9 @@
-// Writes out/serve.json, so the 301 redirects and headers in vercel.json also work on the live host (HostAfrica HCode), which runs `serve out` and ignores vercel.json.
-// Every old address also gets a small page that moves the visitor on, for any host that supports neither file.
+// Writes out/serve.json, which gives the live host (HostAfrica HCode, running `serve out`) its 301 redirects and headers.
+// Every old address also gets a small page that moves the visitor on, for any host that does not read serve.json.
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-const v = JSON.parse(await readFile('vercel.json', 'utf8')), site = JSON.parse(await readFile('data/settings.json', 'utf8')).redirects;
+import { config as v } from './redirects.mjs';
+const site = JSON.parse(await readFile('data/settings.json', 'utf8')).redirects;
 const list = v.redirects.filter((r) => r.statusCode === 301).map((r) => [r.source.replace(/(.)\/$/, '$1'), r.destination]);
 for (const [a, b] of site) if (!list.some(([s]) => s === a.replace(/(.)\/$/, '$1'))) list.unshift([a.replace(/(.)\/$/, '$1'), b]);
 // Straight to the final page, even when that page was merged later.
@@ -20,4 +21,6 @@ for (const [from, to] of list) {
   if (!path.resolve(dir).startsWith(root) || (await access(f).then(() => true, () => false))) continue;
   await mkdir(dir, { recursive: true }); await writeFile(f, `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0;url=${esc(to)}"><link rel="canonical" href="${esc(to.startsWith('/') ? base + to : to)}"></head><body><a href="${esc(to)}">This page has moved</a></body></html>`); n++;
 }
+// Tells the dashboard which saved changes are already live.
+await writeFile('out/version.json', await readFile('data/synced.json', 'utf8'));
 console.log(`${redirects.length} redirects in serve.json, ${n} redirect pages`);

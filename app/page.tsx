@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { ClipboardCheck, FileText, RotateCcw, ShieldCheck, Wrench } from 'lucide-react';
 import settings from '@/data/settings.json';
-import { CATEGORIES, bestsellers, brands, deals, docBySlug, featured, inCat, newest, posts, stocked, type Product } from '@/lib/catalog';
+import { CATEGORIES, bestsellers, brands, deals, docBySlug, featured, inCat, newest, photoFirst, posts, stocked, type Product } from '@/lib/catalog';
 import { heroSlides } from '@/lib/hero';
 import { SERVICES } from '@/lib/taxonomy';
 import { SITE, img, ksh, wa } from '@/lib/site';
@@ -25,7 +25,7 @@ export default function Home() {
   const parts: Record<string, ReactNode> = {
     'trust': <section className="trust" aria-label="Why buy from us">{([[ClipboardCheck, 'Site assessment', 'We check your site before we recommend'], [Wrench, 'Installation team', 'Fitted, tested and handed over'], [RotateCcw, '30-day returns', 'On unused items in original packaging'], [FileText, 'Written quotes', 'Clear prices before any work starts']] as const).map(([I, a, b]) => <div key={a}><span className="ibox big"><I size={22} strokeWidth={1.7} aria-hidden /></span><p><strong>{a}</strong>{b}</p></div>)}</section>,
     'popular': <Tabs title="Popular products" more={{ href: '/shop/', label: 'View all' }} tabs={[...(featured.length ? [{ label: 'Featured', body: <Rail items={featured} eager={5} /> }] : []), ...(bestsellers.length ? [{ label: 'Best sellers', body: <Rail items={bestsellers.slice(0, 12)} /> }] : []), { label: 'On offer', body: <Rail items={deals.slice(0, 10)} />, href: '/deals/' }, { label: 'New arrivals', body: <Rail items={newest.slice(0, 10)} />, href: '/new-arrivals/' }]} />,
-    'by-category': <Tabs title="Shop by category" more={{ href: '/product-category/', label: 'View all' }} tabs={stocked.slice(0, 6).map((c) => ({ label: c.short ?? c.name, href: `/product-category/${c.slug}/`, body: <Rail items={inCat(c.slug).filter((p) => p.price).slice(-10).reverse()} /> }))} />,
+    'by-category': <Tabs title="Shop by category" more={{ href: '/product-category/', label: 'View all' }} tabs={stocked.slice(0, 6).map((c) => ({ label: c.short ?? c.name, href: `/product-category/${c.slug}/`, body: <Rail items={inCat(c.slug).filter((p) => p.price).reverse().sort(photoFirst).slice(0, 10)} /> }))} />,
     'by-job': <Sec title="Shop by job" more={['All services', '/services/']}><div className="jobs card">{JOBS.map(([a, b, i, h], k) => <a key={a} href={h}><span className={k % 3 ? 'ibox big' : 'ibox big fill'}><Icon name={i} size={24} /></span><strong>{a}</strong><small>{b}</small></a>)}</div></Sec>,
     'deals': deals.length > 3 && <Sec title="Today's deals" more={['View all', '/deals/']}><Grid items={deals.slice(0, 8)} /></Sec>,
     'categories': <Sec title="Browse categories" more={['All categories', '/product-category/']}><div className="cats">{CATEGORIES.map((c) => <a key={c.slug} href={`/product-category/${c.slug}/`}><span className="ibox big"><Icon name={c.icon} size={24} /></span>{c.name}</a>)}</div></Sec>,

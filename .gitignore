@@ -5,6 +5,5 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
-.vercel
 out
 audit.json

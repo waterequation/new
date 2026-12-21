@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { catBySlug, counties, docBySlug, inCat, pageCount, posts, stockedKids, topBrands, type Product } from '@/lib/catalog';
+import { catBySlug, counties, docBySlug, inCat, pageCount, photoFirst, posts, stockedKids, topBrands, type Product } from '@/lib/catalog';
 import { docsForCat, linkHtml } from '@/lib/linker';
 import { SERVICES, TOPICS } from '@/lib/taxonomy';
 import { cut, ksh, plain, wa } from '@/lib/site';
@@ -25,7 +25,7 @@ function PriceList({ name, items, kids }: { name: string; items: Product[]; kids
 }
 export function CategoryView({ slug, page }: { slug: string; page: number }) {
   const c = catBySlug.get(slug); if (!c) notFound();
-  const items = inCat(slug).sort((a, b) => Number(!!b.price) - Number(!!a.price) || b.off - a.off || b.id - a.id);
+  const items = inCat(slug).sort((a, b) => Number(!!b.price) - Number(!!a.price) || photoFirst(a, b) || b.off - a.off || b.id - a.id);
   if (page > pageCount(items.length)) notFound();
   const crumbs: Crumb[] = [['Categories', '/product-category/'], ...(c.parent ? [[c.parent.name, u(c.parent.slug)] as Crumb] : []), [c.name, u(slug)]];
   const kids = c.parent ? stockedKids(c.parent).filter((k) => k.slug !== slug) : stockedKids(c), tb = topBrands(slug);

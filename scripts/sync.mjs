@@ -18,6 +18,7 @@ const enough = (name, rows, had) => { if (rows.length < had * 0.5) throw new Err
 // Addresses the shop itself uses. Old WordPress shells of these pages stay out even if someone publishes them.
 const TAKEN = ['shop', 'cart', 'account', 'admin', 'news', 'deals', 'contact', 'search', 'services', 'projects', 'brand', 'product', 'product-category', 'new-arrivals', 'assets', 'icons', 'fonts', 'sitemaps'];
 const stamp = (d) => (d ? new Date(d).toISOString().slice(0, 19).replace('T', ' ') : '');
+const started = new Date().toISOString();
 try {
   const [products, content, categories, brands, settings, redirects] = await Promise.all([get('products?select=*&status=eq.publish&order=id'), get('content?select=*&status=eq.publish&order=id'), get('site_categories?select=*&order=position,slug'), get('brands?select=*&order=position,slug'), get('settings?select=key,value'), get('redirects?select=from_path,to_path&order=from_path')]);
   enough('products', products, (await old('products')).length); enough('pages', content, (await old('content')).length); enough('categories', categories, (await old('taxonomy')).categories.length); enough('brands', brands, (await old('taxonomy')).brands.length);
@@ -26,6 +27,7 @@ try {
   await writeFile(file('products'), JSON.stringify(products)); await writeFile(file('content'), JSON.stringify(docs));
   await writeFile(file('taxonomy'), JSON.stringify({ categories, brands }, null, 1));
   await writeFile(file('settings'), JSON.stringify({ contact: { ...base.contact, ...s.contact }, home: { ...base.home, ...s.home }, overlap_ok: Array.isArray(s.overlap_ok) ? s.overlap_ok : [], redirects: redirects.map((r) => [r.from_path, r.to_path]) }, null, 1));
+  await writeFile(file('synced'), JSON.stringify({ synced: started }));
   console.log(`Synced ${products.length} products, ${docs.length} pages and posts, ${categories.length} categories, ${brands.length} brands`);
 } catch (e) {
   if (!process.argv.includes('--soft')) throw e;
